@@ -1,6 +1,7 @@
 import glassesUsaLogo from "@/assets/logos/glasses-usa.svg";
 import maytronicsLogo from "@/assets/logos/maytronics.svg";
 import verlioLogo from "@/assets/logos/verlio.svg";
+import verlioHero from "@/assets/case-studies/verlio-hero.mov";
 import lesubletLogo from "@/assets/logos/lesublet.svg";
 import glassesUsaHero from "@/assets/case-studies/glassesusa-hero.png";
 import glassesUsaStep1 from "@/assets/case-studies/glassesusa-step-1.png";
@@ -244,7 +245,7 @@ export const caseStudies: CaseStudy[] = [
     logo: verlioLogo,
     description:
       "Designed the core analytics surface — turning dense AI output into a calm, decision-ready interface used by ops and revenue teams.",
-    heroMedia: { kind: "video" },
+    heroMedia: { kind: "video", src: verlioHero },
     hideResults: true,
     overview: {
       about:
