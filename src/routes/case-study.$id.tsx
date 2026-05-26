@@ -215,14 +215,14 @@ function CaseStudyPage() {
             </p>
           </Reveal>
 
-          <div className="mt-16 md:mt-24 grid sm:grid-cols-3 gap-5">
+          <div className="mt-16 md:mt-24 grid grid-cols-3 gap-3 sm:gap-5">
             {study.results.metrics.map((m, i) => (
               <Reveal key={m.label} delay={i * 0.08}>
-                <div className="p-8 md:p-10 rounded-2xl bg-card border border-border/60 h-full">
-                  <div className="text-5xl md:text-6xl font-semibold tracking-tight text-accent-gradient tabular-nums">
+                <div className="p-4 sm:p-8 md:p-10 rounded-xl sm:rounded-2xl bg-card border border-border/60 h-full">
+                  <div className="text-2xl sm:text-4xl md:text-6xl font-semibold tracking-tight text-accent-gradient tabular-nums break-words">
                     {m.value}
                   </div>
-                  <div className="mt-4 text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                  <div className="mt-2 sm:mt-4 text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-muted-foreground">
                     {m.label}
                   </div>
                 </div>
