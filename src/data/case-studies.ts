@@ -118,6 +118,53 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
+    id: "verlio",
+    client: "Verlio",
+    title: "Designing a calmer dashboard for an AI analytics platform",
+    subtitle: "Product design for an AI-powered analytics suite — from raw data to confident decisions.",
+    year: "2024",
+    role: "Product Designer",
+    timeline: "9 months",
+    platform: "Web app",
+    impact: "Time-to-insight cut by 47%, weekly active accounts +2.3×, NPS 31 → 58.",
+    cover: { gradient: "from-violet-500/30 via-fuchsia-500/20 to-sky-500/30", emoji: "✦" },
+    logo: verlioLogo,
+    description:
+      "Designed the core analytics surface — turning dense AI output into a calm, decision-ready interface used by ops and revenue teams.",
+    metrics: [
+      { value: 47, suffix: "%", prefix: "-", label: "Time to insight", sublabel: "vs. previous dashboard" },
+      { value: 2.3, suffix: "×", label: "Weekly active accounts", sublabel: "first two quarters" },
+      { value: 58, label: "NPS", sublabel: "up from 31" },
+    ],
+    problem: {
+      headline: "Powerful model, overwhelming UI.",
+      body: "Verlio's AI surfaced hundreds of signals per account, but the original dashboard dumped them in a wall of charts. Users couldn't tell what mattered first.",
+      pains: [
+        "No hierarchy — every chart treated as equally important.",
+        "AI explanations buried inside tooltips and modals.",
+        "Filters and segments reset on every navigation.",
+      ],
+    },
+    solution: {
+      headline: "From dashboard to decision surface.",
+      body: "We restructured the workspace around a daily 'what changed' view, surfaced AI rationale inline, and rebuilt segmentation as a persistent layer across the product.",
+      steps: [
+        { title: "What-changed home", body: "A single ranked feed of the day's most meaningful shifts, with one-click drill-in." },
+        { title: "Inline AI rationale", body: "Every chart explains itself in plain language — no modals, no tooltips required." },
+        { title: "Persistent segments", body: "Segments behave like a workspace context — set once, applied everywhere." },
+      ],
+    },
+    results: {
+      headline: "Confidence, not just charts.",
+      body: "After rollout, sessions got shorter and decisions came faster. Customer interviews showed users finally trusted the model — because they could see why it said what it said.",
+      takeaways: [
+        "AI products win on legibility, not horsepower.",
+        "A ranked feed beats a grid of charts for daily use.",
+        "Persistent context is the most underrated feature in analytics UX.",
+      ],
+    },
+  },
+  {
     id: "lesublet",
     client: "Lesublet",
     title: "Building a sublet marketplace that doubled users in 12 months",
