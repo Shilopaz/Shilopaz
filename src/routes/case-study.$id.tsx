@@ -125,20 +125,20 @@ function CaseStudyPage() {
 
       {/* Problem */}
       <section className="py-24 md:py-28 border-t border-border/60">
-        <div className="mx-auto max-w-6xl px-5 grid md:grid-cols-[1fr_1.6fr] gap-12 md:gap-20">
+        <div className="mx-auto max-w-6xl px-5">
           <Reveal>
-            <div className="sticky top-32">
-              <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                01 · Problem
-              </div>
-              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
-                {study.problem.headline}
-              </h2>
+            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
+              01 · Problem
             </div>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance max-w-3xl">
+              {study.problem.headline}
+            </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="text-lg text-foreground/85 leading-relaxed">{study.problem.body}</p>
-            <ul className="mt-8 space-y-3">
+            <p className="mt-6 text-lg text-foreground/85 leading-relaxed max-w-3xl">
+              {study.problem.body}
+            </p>
+            <ul className="mt-10 space-y-3 max-w-3xl">
               {study.problem.pains.map((p) => (
                 <li
                   key={p}
@@ -157,16 +157,16 @@ function CaseStudyPage() {
       <section className="py-24 md:py-28 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
-            <div className="grid md:grid-cols-[1fr_1.6fr] gap-12 md:gap-20 mb-16">
-              <div>
-                <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                  02 · Solution
-                </div>
-                <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
-                  {study.solution.headline}
-                </h2>
+            <div className="mb-16">
+              <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
+                02 · Solution
               </div>
-              <p className="text-lg text-foreground/85 leading-relaxed">{study.solution.body}</p>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance max-w-3xl">
+                {study.solution.headline}
+              </h2>
+              <p className="mt-6 text-lg text-foreground/85 leading-relaxed max-w-3xl">
+                {study.solution.body}
+              </p>
             </div>
           </Reveal>
 
