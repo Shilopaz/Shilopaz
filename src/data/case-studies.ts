@@ -30,6 +30,7 @@ export type CaseStudy = {
   hideResults?: boolean;
   layout?: "gallery";
   gallery?: { count: number };
+  resultsExtra?: { headline: string; body: string };
 };
 
 export const caseStudies: CaseStudy[] = [
