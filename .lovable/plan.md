@@ -1,30 +1,17 @@
-## Goal
-Add left/right arrow buttons to the Process-section carousels (currently snap-x overflow scrollers) so desktop users can page through images by clicking, while preserving the existing touch/scroll behavior on mobile.
+## Plan: Add CTA to Verlio Case Study Hero
 
-## Scope
-Only the carousel branch inside the Process section of `src/routes/case-study.$id.tsx` (the `item.media === "carousel"` block). No changes to Solution, Results, Hero, Gallery, or other case studies.
+### What
+Add a "Try Verlio" CTA button below the subtitle/body text in the hero section of the Verlio case study page. Clicking it opens https://verlio.app/app.
 
-## Approach
+### How
 
-1. **Extract the carousel into a small local component** `ProcessCarousel({ images })` defined at the bottom of `case-study.$id.tsx` to keep state isolated per step.
+1. **Data layer — `src/data/case-studies.ts`**
+   - Add an optional `cta?: { label: string; href: string }` field to the `CaseStudy` type.
+   - Add `cta: { label: "Try Verlio", href: "https://verlio.app/app" }` to the Verlio case study entry.
 
-2. **Behavior**
-   - Use a `ref` on the scroll container.
-   - `scrollBy({ left: ±containerWidth * 0.42, behavior: "smooth" })` on arrow click (roughly one card width at desktop's `w-[40%]`).
-   - Track scroll position via a scroll listener to disable the prev arrow at `scrollLeft <= 0` and the next arrow at `scrollLeft + clientWidth >= scrollWidth - 1`.
+2. **UI layer — `src/routes/case-study.$id.tsx`**
+   - In the hero section, after the subtitle `<p>` (the `mt-4 max-w-2xl` body text), conditionally render an external link styled as a primary button when `study.cta` is present.
+   - Use `target="_blank" rel="noopener noreferrer"` since it links outside the site.
 
-3. **Arrows (desktop only)**
-   - Two circular buttons absolutely positioned over the carousel, vertically centered, `hidden md:flex`.
-   - Use `ChevronLeft` / `ChevronRight` from `lucide-react`.
-   - Styled with existing tokens: `bg-card/80 backdrop-blur border border-border/60 text-foreground hover:bg-card`, `size-10 rounded-full`, subtle shadow.
-   - `aria-label="Previous image"` / `"Next image"`; `disabled:opacity-40 disabled:pointer-events-none`.
-
-4. **Mobile untouched** — arrows hidden, native swipe + snap-x continues to work exactly as today.
-
-5. **Markup tweak** — wrap the existing `-mx-5 px-5 overflow-x-auto` scroller in a `relative` container so arrows can be absolutely positioned over it. Keep the inner snap structure and `<img>` rendering identical.
-
-## Out of scope
-- No dots/pagination indicators.
-- No autoplay.
-- No keyboard handling beyond native focus/scroll.
-- No changes to the single-image or placeholder branches.
+### No other changes
+Only touches the case study data type, the Verlio entry, and the hero markup. No backend or auth changes needed.

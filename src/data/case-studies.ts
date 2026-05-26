@@ -80,6 +80,7 @@ export type CaseStudy = {
   layout?: "gallery";
   gallery?: { count: number; images?: string[] };
   resultsExtra?: { headline: string; body: string };
+  cta?: { label: string; href: string };
 };
 
 export const caseStudies: CaseStudy[] = [
