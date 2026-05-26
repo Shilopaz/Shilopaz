@@ -16,10 +16,9 @@ export type CaseStudy = {
   cover: { gradient: string; emoji: string };
   logo: string;
   description: string;
-  metrics: { value: number; suffix?: string; prefix?: string; label: string; sublabel?: string }[];
   problem: { headline: string; body: string; pains: string[] };
   solution: { headline: string; body: string; steps: { title: string; body: string }[] };
-  results: { headline: string; body: string; takeaways: string[] };
+  results: { headline: string; body: string; metrics: { label: string; value: string }[] };
   overview?: { about: string; project: string; goal: string };
 };
 
@@ -28,7 +27,8 @@ export const caseStudies: CaseStudy[] = [
     id: "glassesusa",
     client: "GlassesUSA",
     title: "1-Click Checkout for Returning Users",
-    subtitle: "Streamlined feature that lets returning customers instantly buy new frames using their saved details, bypassing the lens selection flow, cart, and the checkout.",
+    subtitle:
+      "GlassesUSA is a direct-to-consumer eyewear platform offering prescription glasses, sunglasses, and contact lenses online. It combines e-commerce with tools like virtual try-on and home fitting to simplify choosing eyewear.",
     year: "2025",
     role: "Lead Product Designer",
     timeline: "Q1 – Q3 2025",
@@ -38,36 +38,43 @@ export const caseStudies: CaseStudy[] = [
     logo: glassesUsaLogo,
     description:
       "Leading homepage and retention redesigns — data-driven A/B tests that lifted conversion and AOV quarter over quarter.",
-    metrics: [
-      { value: 24, suffix: "%", prefix: "+", label: "Homepage conversion", sublabel: "vs. legacy baseline" },
-      { value: 11, suffix: "%", prefix: "+", label: "Average order value", sublabel: "personalized merchandising" },
-      { value: 120, prefix: "$", suffix: "K", label: "Incremental MRR", sublabel: "first 90 days" },
-    ],
+    overview: {
+      about:
+        "GlassesUSA is a direct-to-consumer eyewear platform offering prescription glasses, sunglasses, and contact lenses online. It combines e-commerce with tools like virtual try-on and home fitting to simplify choosing eyewear.",
+      project:
+        "This project focuses on the retention layer of the website, designing experiences that improve how returning users re-engage and shop again.",
+      goal: "Design a returning-customer experience that reduces friction in reordering by using saved purchase data to help users quickly purchase new frames.",
+    },
     problem: {
-      headline: "A homepage that talked, but didn't sell.",
-      body: "The legacy homepage relied on static hero banners and a deep mega-menu that buried the catalogue. Bounce rate sat at 58%, and returning customers were dropping into the same generic journey as first-time visitors.",
+      headline: "Buying prescription glasses is complicated.",
+      body: "After finding a new frame, returning users still had to repeat the full prescription and lens-selection flow from scratch. While reordering the exact same frame was supported, purchasing a new frame offered no personalized continuation of their previous experience.",
       pains: [
-        "Bounce on first scroll: 58% — visitors couldn't tell what to do next.",
-        "Returning customers shown identical merchandising as new users.",
-        "Reorder & prescription flows hidden three taps deep.",
+        "Returning users showed 14% lower AUV.",
+        "Users had to repeat a 5-step lens and prescription funnel.",
+        "Returning customers experienced the same flow as first-time users.",
       ],
     },
     solution: {
-      headline: "From shop window to personalized storefront.",
-      body: "We restructured the homepage around three behavioral states — new, browsing, and returning — and rebuilt the modular content system so merchandising, product, and analytics could ship variants weekly.",
+      headline: "One-Click Checkout.",
+      body: "Designed a streamlined flow that remembers the user's previous prescription and lens selection, allowing them to purchase a new frame without repeating the entire lens setup process.",
       steps: [
-        { title: "Modular hero system", body: "Six interchangeable hero patterns tested via A/B, with variant winners rolled out within a single sprint." },
-        { title: "Returning-customer rail", body: "Reorder, saved prescriptions and refill nudges surfaced above the fold for known users." },
-        { title: "Inline category discovery", body: "Replaced the mega-menu with a horizontal scrolling rail using real product imagery and live inventory states." },
+        {
+          title: "Direct users to the right flow",
+          body: "Users can choose whether to keep their existing lenses and prescription or start a new lens selection flow.",
+        },
+        {
+          title: "Dedicated checkout",
+          body: "Bypass the lens funnel and cart flow entirely, bringing users directly to a pre-filled checkout with their saved details and prescription information.",
+        },
       ],
     },
     results: {
-      headline: "Measured wins, compounding weekly.",
-      body: "After eight A/B cycles we shipped the winning composition to 100% of traffic. Conversion and AOV held above the lift two quarters later, and the modular system reduced new-campaign turnaround from 3 weeks to 4 days.",
-      takeaways: [
-        "Personalization beat polish — the biggest gains came from treating returning visitors differently.",
-        "Modular systems let design ship at the cadence of marketing, not the cadence of releases.",
-        "Every UI decision was tied to a metric before it shipped.",
+      headline: "Simple design that drives better results",
+      body: "These features help users make decisions faster, reduce cart abandonment, and increase average order value by allowing them to retain previously selected coatings and add-ons from past purchases.",
+      metrics: [
+        { label: "CR", value: "+5.6%" },
+        { label: "AUV", value: "+15.3%" },
+        { label: "Revenue", value: "+$215K" },
       ],
     },
   },
@@ -85,11 +92,6 @@ export const caseStudies: CaseStudy[] = [
     logo: maytronicsLogo,
     description:
       "Unified seven companion apps into one connected experience for robotic pool cleaners — shipped across 12 markets.",
-    metrics: [
-      { value: 4.6, suffix: "★", label: "App Store rating", sublabel: "up from 2.9" },
-      { value: 41, suffix: "%", prefix: "-", label: "Support tickets", sublabel: "first 6 months" },
-      { value: 220, suffix: "K", label: "Connected devices", sublabel: "year one" },
-    ],
     problem: {
       headline: "Seven apps. One frustrated customer.",
       body: "Each product line shipped its own companion app — different IA, different connection flows, different visual language. Owners with two cleaners had to install two apps and re-learn both.",
@@ -111,10 +113,10 @@ export const caseStudies: CaseStudy[] = [
     results: {
       headline: "A platform, not an app.",
       body: "The unified app shipped to 12 markets and became the default companion for every new SKU. The design system cut new-screen delivery time in half.",
-      takeaways: [
-        "Consolidation needs a token system, not just a UI refresh.",
-        "Onboarding is where IoT trust is won or lost.",
-        "Design systems pay back fastest when hardware teams share them too.",
+      metrics: [
+        { label: "Rating", value: "4.6★" },
+        { label: "Tickets", value: "-41%" },
+        { label: "Devices", value: "220K" },
       ],
     },
   },
@@ -132,11 +134,6 @@ export const caseStudies: CaseStudy[] = [
     logo: verlioLogo,
     description:
       "Designed the core analytics surface — turning dense AI output into a calm, decision-ready interface used by ops and revenue teams.",
-    metrics: [
-      { value: 47, suffix: "%", prefix: "-", label: "Time to insight", sublabel: "vs. previous dashboard" },
-      { value: 2.3, suffix: "×", label: "Weekly active accounts", sublabel: "first two quarters" },
-      { value: 58, label: "NPS", sublabel: "up from 31" },
-    ],
     problem: {
       headline: "Powerful model, overwhelming UI.",
       body: "Verlio's AI surfaced hundreds of signals per account, but the original dashboard dumped them in a wall of charts. Users couldn't tell what mattered first.",
@@ -158,10 +155,10 @@ export const caseStudies: CaseStudy[] = [
     results: {
       headline: "Confidence, not just charts.",
       body: "After rollout, sessions got shorter and decisions came faster. Customer interviews showed users finally trusted the model — because they could see why it said what it said.",
-      takeaways: [
-        "AI products win on legibility, not horsepower.",
-        "A ranked feed beats a grid of charts for daily use.",
-        "Persistent context is the most underrated feature in analytics UX.",
+      metrics: [
+        { label: "Time to insight", value: "-47%" },
+        { label: "Weekly active", value: "2.3×" },
+        { label: "NPS", value: "58" },
       ],
     },
   },
@@ -179,11 +176,6 @@ export const caseStudies: CaseStudy[] = [
     logo: lesubletLogo,
     description:
       "End-to-end product design for a peer-to-peer sublet marketplace — doubled MAU and cut time-to-first-booking from 9 to 3 days.",
-    metrics: [
-      { value: 112, suffix: "%", prefix: "+", label: "Monthly active users", sublabel: "in 12 months" },
-      { value: 63, suffix: "%", prefix: "+", label: "Host activation", sublabel: "after redesigned onboarding" },
-      { value: 3, label: "Days to first booking", sublabel: "from 9 days" },
-    ],
     problem: {
       headline: "A two-sided marketplace stuck on one side.",
       body: "Lesublet had renters but couldn't convert hosts. Listing creation took 22 minutes on average, and most users abandoned during ID verification.",
@@ -205,10 +197,10 @@ export const caseStudies: CaseStudy[] = [
     results: {
       headline: "Liquidity, finally.",
       body: "Listings doubled in three months. The platform crossed profitability in Q4 of that year, driven by host growth — not paid acquisition.",
-      takeaways: [
-        "Removing friction from the supply side unlocks demand-side growth.",
-        "Transparency builds trust faster than badges alone.",
-        "Conversational flows outperform stepper forms for non-experts.",
+      metrics: [
+        { label: "MAU", value: "+112%" },
+        { label: "Host activation", value: "+63%" },
+        { label: "Time to booking", value: "3 days" },
       ],
     },
   },
@@ -226,11 +218,6 @@ export const caseStudies: CaseStudy[] = [
     logo: lesubletLogo,
     description:
       "Modular brand and content system that 5×'d organic reach and dropped campaign turnaround from 3 days to 4 hours.",
-    metrics: [
-      { value: 5, suffix: "×", label: "Organic reach", sublabel: "across social channels" },
-      { value: 38, suffix: "%", prefix: "+", label: "Email CTR", sublabel: "vs. previous templates" },
-      { value: 2, suffix: "×", label: "Brand recall", sublabel: "post-campaign surveys" },
-    ],
     problem: {
       headline: "Beautiful one-offs, no system.",
       body: "Marketing was shipping high-effort assets every week with no compounding equity — each campaign looked like a different brand.",
@@ -252,10 +239,10 @@ export const caseStudies: CaseStudy[] = [
     results: {
       headline: "Velocity met identity.",
       body: "Campaign turnaround dropped from 3 days to 4 hours. Organic reach 5×'d in two quarters, and the system survived two marketing-team rotations unchanged.",
-      takeaways: [
-        "Systems beat artifacts for early-stage brands.",
-        "Motion is part of brand, not a polish step.",
-        "If marketers can't use it without you, it isn't a system.",
+      metrics: [
+        { label: "Organic reach", value: "5×" },
+        { label: "Email CTR", value: "+38%" },
+        { label: "Brand recall", value: "2×" },
       ],
     },
   },

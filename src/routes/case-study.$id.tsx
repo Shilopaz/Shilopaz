@@ -3,7 +3,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
-import { MetricCard } from "@/components/AnimatedNumber";
 import { getCaseStudy, getNextCaseStudy, type CaseStudy } from "@/data/case-studies";
 
 export const Route = createFileRoute("/case-study/$id")({
@@ -124,33 +123,6 @@ function CaseStudyPage() {
         </div>
       </section>
 
-      {/* Metrics */}
-      <section className="py-24 md:py-32">
-        <div className="mx-auto max-w-6xl px-5">
-          <Reveal>
-            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-              Key metrics
-            </div>
-            <h2 className="text-3xl md:text-5xl font-semibold tracking-tight max-w-3xl text-balance">
-              Quantifiable proof, before the deep dive.
-            </h2>
-          </Reveal>
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {study.metrics.map((m, i) => (
-              <MetricCard
-                key={i}
-                index={i}
-                value={m.value}
-                prefix={m.prefix}
-                suffix={m.suffix}
-                label={m.label}
-                sublabel={m.sublabel}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Problem */}
       <section className="py-24 md:py-28 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5 grid md:grid-cols-[1fr_1.6fr] gap-12 md:gap-20">
@@ -228,30 +200,39 @@ function CaseStudyPage() {
 
       {/* Results */}
       <section className="py-24 md:py-32 border-t border-border/60">
-        <div className="mx-auto max-w-6xl px-5 grid md:grid-cols-[1fr_1.6fr] gap-12 md:gap-20">
-          <Reveal>
-            <div className="sticky top-32">
-              <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                03 · Results
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="grid md:grid-cols-[1fr_1.6fr] gap-12 md:gap-20">
+            <Reveal>
+              <div className="sticky top-32">
+                <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
+                  03 · Results
+                </div>
+                <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
+                  {study.results.headline}
+                </h2>
               </div>
-              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
-                {study.results.headline}
-              </h2>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="text-lg text-foreground/85 leading-relaxed">{study.results.body}</p>
-            <ul className="mt-8 space-y-4">
-              {study.results.takeaways.map((t, i) => (
-                <li key={t} className="flex gap-4">
-                  <span className="text-accent-gradient font-semibold tabular-nums">
-                    0{i + 1}
-                  </span>
-                  <span className="text-foreground/85">{t}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="text-lg text-foreground/85 leading-relaxed">
+                {study.results.body}
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-16 md:mt-24 grid sm:grid-cols-3 gap-5">
+            {study.results.metrics.map((m, i) => (
+              <Reveal key={m.label} delay={i * 0.08}>
+                <div className="p-8 md:p-10 rounded-2xl bg-card border border-border/60 h-full">
+                  <div className="text-5xl md:text-6xl font-semibold tracking-tight text-accent-gradient tabular-nums">
+                    {m.value}
+                  </div>
+                  <div className="mt-4 text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                    {m.label}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
