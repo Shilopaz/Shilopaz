@@ -261,10 +261,14 @@ function CaseStudyPage() {
                     i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
                   }`}
                 >
-                  <MockupFrame
-                    gradient={study.cover.gradient}
-                    emoji={["📐", "🧩", "⚡", "🎯"][i % 4]}
-                  />
+                  {step.media === "video" ? (
+                    <VideoPlaceholder aspect="aspect-[16/10]" />
+                  ) : (
+                    <MockupFrame
+                      gradient={study.cover.gradient}
+                      emoji={["📐", "🧩", "⚡", "🎯"][i % 4]}
+                    />
+                  )}
                   <div className="px-1">
                     <div className="text-xs uppercase tracking-widest text-muted-foreground mb-3">
                       Step {String(i + 1).padStart(2, "0")}
