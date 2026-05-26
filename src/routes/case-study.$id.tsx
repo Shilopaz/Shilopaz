@@ -297,6 +297,13 @@ function CaseStudyPage() {
                 <div className="mt-8">
                   {step.media === "video" ? (
                     <VideoPlaceholder aspect="aspect-[16/9]" />
+                  ) : step.image ? (
+                    <img
+                      src={step.image}
+                      alt=""
+                      loading="lazy"
+                      className="aspect-[16/9] w-full rounded-2xl object-cover border border-border/60"
+                    />
                   ) : (
                     <MockupFrame
                       gradient={study.cover.gradient}
