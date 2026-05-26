@@ -20,6 +20,7 @@ export type CaseStudy = {
   problem: { headline: string; body: string; pains: string[] };
   solution: { headline: string; body: string; steps: { title: string; body: string }[] };
   results: { headline: string; body: string; takeaways: string[] };
+  overview?: { about: string; project: string; goal: string };
 };
 
 export const caseStudies: CaseStudy[] = [
