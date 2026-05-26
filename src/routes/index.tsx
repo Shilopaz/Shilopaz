@@ -52,31 +52,30 @@ function Index() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-12 md:pt-40 md:pb-16 overflow-hidden">
+      <section className="relative pt-28 pb-8 md:pt-36 md:pb-12 overflow-hidden">
         <div className="absolute inset-0 hero-glow pointer-events-none" />
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight leading-[0.95] text-balance max-w-4xl">
-              Hi, I'm Shilo — a product designer. Here's some of my work.
+            <h1 className="text-5xl sm:text-6xl md:text-8xl font-semibold tracking-[-0.04em] leading-[0.92] text-balance max-w-5xl">
+              Hi, I'm Shilo Paz — Product Designer
             </h1>
           </Reveal>
-          <Reveal delay={0.15}>
-            <p className="mt-6 max-w-xl text-base md:text-lg text-muted-foreground">
-              I care about making things people actually use. Currently at{" "}
-              <span className="text-foreground">GlassesUSA</span>.
+          <Reveal delay={0.12}>
+            <p className="mt-8 max-w-2xl text-xl md:text-2xl text-muted-foreground leading-relaxed">
+              Here's some of my work.
             </p>
           </Reveal>
-          <Reveal delay={0.3}>
-            <div className="mt-8 flex flex-wrap gap-3">
+          <Reveal delay={0.25}>
+            <div className="mt-10 flex flex-wrap gap-3">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 font-medium hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3 font-medium hover:opacity-90 transition-opacity"
               >
                 See work <span aria-hidden>↓</span>
               </a>
               <a
                 href="#about"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-medium hover:bg-secondary transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-medium hover:bg-secondary transition-colors"
               >
                 About me
               </a>
