@@ -28,7 +28,7 @@ const experience = [
     company: "GlassesUSA",
     role: "Product Designer",
     period: "2024 — Now",
-    body: "Leading homepage and retention redesigns, reorder flows, and personalized merchandising. Running data-driven A/B tests that translate insights into UI iterations weekly.",
+    body: "Leading user retention, reorder flows, and personalized merchandising. Running data-driven A/B tests and translating insights into UI improvements.",
   },
   {
     company: "Maytronics",
