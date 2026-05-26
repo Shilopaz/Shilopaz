@@ -1,4 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
@@ -243,32 +245,7 @@ function CaseStudyPage() {
                 </div>
                 <div className="mt-8">
                   {item.media === "carousel" ? (
-                    <div className="-mx-5 px-5 overflow-x-auto">
-                      <div className="flex gap-4 md:gap-6 snap-x snap-mandatory">
-                        {item.images?.length
-                          ? item.images.map((src, k) => (
-                              <div
-                                key={k}
-                                className="snap-start shrink-0 w-[80%] sm:w-[55%] md:w-[40%]"
-                              >
-                                <img
-                                  src={src}
-                                  alt=""
-                                  loading="lazy"
-                                  className="aspect-[4/5] w-full rounded-2xl object-cover border border-border/60"
-                                />
-                              </div>
-                            ))
-                          : [0, 1, 2].map((k) => (
-                              <div
-                                key={k}
-                                className="snap-start shrink-0 w-[80%] sm:w-[55%] md:w-[40%]"
-                              >
-                                <ImagePlaceholder width={800} height={1000} ratio="4:5" />
-                              </div>
-                            ))}
-                      </div>
-                    </div>
+                    <ProcessCarousel images={item.images} />
                   ) : item.image ? (
                     <img
                       src={item.image}
@@ -443,6 +420,88 @@ function CaseStudyPage() {
       </section>
 
       <SiteFooter />
+    </div>
+  );
+}
+
+function ProcessCarousel({ images }: { images?: string[] }) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+
+  const update = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 0);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+  };
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  const scrollByDir = (dir: 1 | -1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.42, behavior: "smooth" });
+  };
+
+  const items = images?.length ? images : null;
+
+  return (
+    <div className="relative">
+      <div ref={scrollerRef} className="-mx-5 px-5 overflow-x-auto">
+        <div className="flex gap-4 md:gap-6 snap-x snap-mandatory">
+          {items
+            ? items.map((src, k) => (
+                <div
+                  key={k}
+                  className="snap-start shrink-0 w-[80%] sm:w-[55%] md:w-[40%]"
+                >
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    className="aspect-[4/5] w-full rounded-2xl object-cover border border-border/60"
+                  />
+                </div>
+              ))
+            : [0, 1, 2].map((k) => (
+                <div
+                  key={k}
+                  className="snap-start shrink-0 w-[80%] sm:w-[55%] md:w-[40%]"
+                >
+                  <ImagePlaceholder width={800} height={1000} ratio="4:5" />
+                </div>
+              ))}
+        </div>
+      </div>
+      <button
+        type="button"
+        aria-label="Previous image"
+        onClick={() => scrollByDir(-1)}
+        disabled={!canPrev}
+        className="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 size-10 rounded-full items-center justify-center bg-card/80 backdrop-blur border border-border/60 text-foreground hover:bg-card shadow-md transition disabled:opacity-40 disabled:pointer-events-none"
+      >
+        <ChevronLeft className="size-5" />
+      </button>
+      <button
+        type="button"
+        aria-label="Next image"
+        onClick={() => scrollByDir(1)}
+        disabled={!canNext}
+        className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 size-10 rounded-full items-center justify-center bg-card/80 backdrop-blur border border-border/60 text-foreground hover:bg-card shadow-md transition disabled:opacity-40 disabled:pointer-events-none"
+      >
+        <ChevronRight className="size-5" />
+      </button>
     </div>
   );
 }
