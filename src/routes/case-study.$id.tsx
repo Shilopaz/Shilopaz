@@ -296,7 +296,18 @@ function CaseStudyPage() {
                 </div>
                 <div className="mt-8">
                   {step.media === "video" ? (
-                    <VideoPlaceholder aspect="aspect-[16/9]" />
+                    step.video ? (
+                      <video
+                        src={step.video}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="aspect-[16/9] w-full rounded-2xl object-cover border border-border/60"
+                      />
+                    ) : (
+                      <VideoPlaceholder aspect="aspect-[16/9]" />
+                    )
                   ) : step.image ? (
                     <img
                       src={step.image}
