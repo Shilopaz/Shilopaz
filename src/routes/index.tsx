@@ -89,21 +89,21 @@ function Index() {
                   params={{ id: c.id }}
                   className="group block h-full"
                 >
-                  <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-[#0b0b10] flex flex-col">
+                  <div className="relative w-full h-full min-h-[360px] md:min-h-[400px] rounded-2xl overflow-hidden border border-white/10 bg-[#0b0b10] flex flex-col">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.08),transparent_60%)]" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_90%,rgba(0,0,0,0.55),transparent_55%)]" />
                     <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-black/40" />
                     <div className="absolute top-4 right-4 size-9 rounded-full glass flex items-center justify-center text-sm group-hover:scale-110 transition-transform z-10">
                       ↗
                     </div>
-                    <div className="relative flex-1 flex items-center justify-center px-8 min-h-[200px] md:min-h-[240px]">
+                    <div className="absolute inset-0 flex items-center justify-center px-8 z-[1] pointer-events-none">
                       <img
                         src={c.logo}
                         alt={`${c.client} logo`}
                         className="h-10 md:h-12 w-auto max-w-[55%] object-contain opacity-95 transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </div>
-                    <div className="relative px-8 pb-8 pt-2">
+                    <div className="relative z-10 mt-auto px-8 pb-8 pt-32">
                       <h3 className="text-lg md:text-xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors line-clamp-1">
                         {c.title}
                       </h3>
