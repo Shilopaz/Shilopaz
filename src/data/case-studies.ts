@@ -231,15 +231,39 @@ export const caseStudies: CaseStudy[] = [
     logo: lesubletLogo,
     description:
       "End-to-end product design for a peer-to-peer sublet marketplace — doubled MAU and cut time-to-first-booking from 9 to 3 days.",
+    overview: {
+      about:
+        "Lesublet is a sublet marketplace startup designed to simplify how people list and discover short-term rentals.",
+      project:
+        "As the solo designer in an early-stage startup, I led the end-to-end design of the web app, focusing on creating the simplest and most reliable way to find and list sublets.",
+      goal: "Build a platform that makes subletting both easy and secure.",
+    },
     problem: {
-      headline: "A two-sided marketplace stuck on one side.",
-      body: "Lesublet had renters but couldn't convert hosts. Listing creation took 22 minutes on average, and most users abandoned during ID verification.",
+      headline: "Subletting today exists mostly in informal channels.",
+      body: "Subletting today exists mostly in informal channels, making the experience fragmented and risky.",
       pains: [
-        "22-minute listing flow with 71% drop-off.",
-        "No clarity on pricing — hosts under- or over-priced consistently.",
-        "Trust signals invisible to renters browsing the feed.",
+        "Difficult to find reliable sublets through platforms like Facebook.",
+        "Lack of trust and transparency between users.",
+        "No secure way to ensure payment or commitment.",
       ],
     },
+    process: [
+      {
+        title: "Wireframes",
+        body: "With limited initial data, I focused on understanding users through research and early testing. The wireframing phase helped define a clear, goal-driven experience that enables users to complete key actions quickly and effortlessly.",
+        media: "image",
+      },
+      {
+        title: "Design language",
+        body: "I developed a playful visual system based on \"hand\" illustrations to reflect the informal and human nature of subletting. These hands interact with UI elements by holding, pointing, and supporting them, creating a more engaging and memorable experience. The style extends across the product and marketing channels, reinforcing a consistent brand personality.",
+        media: "carousel",
+      },
+      {
+        title: "Final design",
+        body: "The final interface is clean, intuitive, and focused on helping users quickly find and list sublets with confidence. This clarity and usability contributed to doubling the platform's user base within five months.",
+        media: "carousel",
+      },
+    ],
     solution: {
       headline: "Make listing feel like sharing, not filing.",
       body: "We rebuilt listing as a conversational flow with smart defaults, added a transparent price-suggestion engine, and elevated host verification across the renter feed.",
@@ -250,14 +274,15 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     results: {
-      headline: "Liquidity, finally.",
-      body: "Listings doubled in three months. The platform crossed profitability in Q4 of that year, driven by host growth — not paid acquisition.",
+      headline: "A trusted sublet platform.",
+      body: "A trusted sublet platform with strong traction in the market, improving both safety and accessibility for users.",
       metrics: [
-        { label: "MAU", value: "+112%" },
-        { label: "Host activation", value: "+63%" },
-        { label: "Time to booking", value: "3 days" },
+        { label: "Users", value: "150K+" },
+        { label: "Listings", value: "10K+" },
+        { label: "Revenue (annual)", value: "$15K" },
       ],
     },
+    resultsCadence: "Results per year",
   },
   {
     id: "lesublet-marketing",
