@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
 import { ImagePlaceholder } from "@/components/case-study/ImagePlaceholder";
+import { VideoPlaceholder } from "@/components/case-study/VideoPlaceholder";
 import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { getCaseStudy, getNextCaseStudy, type CaseStudy } from "@/data/case-studies";
 
