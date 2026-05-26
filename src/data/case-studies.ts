@@ -173,22 +173,38 @@ export const caseStudies: CaseStudy[] = [
     logo: verlioLogo,
     description:
       "Designed the core analytics surface — turning dense AI output into a calm, decision-ready interface used by ops and revenue teams.",
+    heroMedia: { kind: "video" },
+    hideResults: true,
+    overview: {
+      about:
+        "Verlio is an AI Spanish-English teacher designed to make learning Spanish simple, accessible, and flexible. The teacher adapts to the user's level and focuses on topics the user actually wants to discuss.",
+      project:
+        "I built an AI learning agent that personalizes the Spanish learning experience. It remembers each user's progress and preferences, and lets them control the length and format of each lesson. The experience is designed to fit naturally into daily life, whether at home, in the car, or on the go.",
+      goal: "Create an AI teacher that feels as close as possible to a real tutor while effectively improving the user's Spanish skills, regardless of their current level.",
+    },
     problem: {
-      headline: "Powerful model, overwhelming UI.",
-      body: "Verlio's AI surfaced hundreds of signals per account, but the original dashboard dumped them in a wall of charts. Users couldn't tell what mattered first.",
+      headline: "Learning a new language is challenging.",
+      body: "Learning a new language is challenging due to limited and rigid learning methods. Existing solutions often fail to support consistent, engaging practice.",
       pains: [
-        "No hierarchy — every chart treated as equally important.",
-        "AI explanations buried inside tooltips and modals.",
-        "Filters and segments reset on every navigation.",
+        "Language learning apps can feel repetitive, unengaging, and costly.",
+        "Traditional tutoring is time-consuming and not always accessible.",
+        "It is difficult to find consistent opportunities to practice speaking.",
       ],
     },
     solution: {
-      headline: "From dashboard to decision surface.",
-      body: "We restructured the workspace around a daily 'what changed' view, surfaced AI rationale inline, and rebuilt segmentation as a persistent layer across the product.",
+      headline: "A personal AI teacher, anytime.",
+      body: "An AI agent web app that enables users to learn anytime with a personal AI teacher that adapts to their lifestyle and needs.",
       steps: [
-        { title: "What-changed home", body: "A single ranked feed of the day's most meaningful shifts, with one-click drill-in." },
-        { title: "Inline AI rationale", body: "Every chart explains itself in plain language — no modals, no tooltips required." },
-        { title: "Persistent segments", body: "Segments behave like a workspace context — set once, applied everywhere." },
+        {
+          title: "Signup",
+          body: "Users introduce themselves to the AI agent, including their interests, hobbies, and daily routine, allowing for a personalized learning experience from the start.",
+          media: "video",
+        },
+        {
+          title: "Personal feel",
+          body: "The AI teacher greets the user, checks in on their progress, and summarizes the last lesson, enabling a seamless continuation of learning from where they left off.",
+          media: "video",
+        },
       ],
     },
     results: {
