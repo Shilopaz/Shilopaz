@@ -96,7 +96,7 @@ function Index() {
                     <div className="absolute top-4 right-4 size-9 rounded-full glass flex items-center justify-center text-sm group-hover:scale-110 transition-transform z-10">
                       ↗
                     </div>
-                    <div className="relative flex items-center justify-center px-8 min-h-[200px] md:min-h-[240px] aspect-[4/2.2]">
+                    <div className="relative flex-1 flex items-center justify-center px-8 min-h-[200px] md:min-h-[240px]">
                       <img
                         src={c.logo}
                         alt={`${c.client} logo`}
