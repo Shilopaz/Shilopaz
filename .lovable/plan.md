@@ -1,20 +1,31 @@
-## Contact modal
+Footer Redesign
 
-Replace the "Contact" mailto link in the header with a button that opens a modal.
+## Goal
+Redesign the footer to replace the current heading with "Want to hear more?", add contact information buttons (LinkedIn, Gmail, phone), and remove location and availability details.
 
-### Modal content
-- Title: "Contact me"
-- Three options, each a row with icon + label:
-  - **LinkedIn** → opens https://www.linkedin.com/in/shilopaz/ in new tab
-  - **Email** → `mailto:Shilopaz5@gmail.com` (label shows the address)
-  - **Phone** → on desktop (sm+): shows `054-217-2796` as text/copyable link (`tel:`); on mobile: shows just a phone icon button that triggers `tel:0542172796`
+## Current State
+The footer is a two-column layout:
+- Left: "Let's build something" label + "Got a product that needs to convert?" heading + description + email + LinkedIn buttons
+- Right: "Tel Aviv · Remote", "Available Q1 2026", and copyright
 
-### Implementation
-- New component `src/components/ContactModal.tsx` using existing shadcn `Dialog` (already in project).
-- Icons from `lucide-react`: `Linkedin`, `Mail`, `Phone`.
-- `SiteHeader.tsx`: replace the `<a href="mailto:...">Contact</a>` with a `<button>` controlling modal open state. Keep the same pill styling.
-- Also wire the footer's email button to open the same modal (optional — confirm if desired, otherwise leave footer untouched).
+## Changes
 
-### Scope
-- Files: `src/components/ContactModal.tsx` (new), `src/components/SiteHeader.tsx` (edit).
-- No data/route changes.
+### 1. Update left column
+- Keep "Let's build something" as the eyebrow label
+- Replace heading with: "Want to hear more?"
+- Keep the description paragraph (minor copy tweak if needed)
+- Replace the current two buttons (email + LinkedIn text buttons) with a row of icon/contact buttons:
+  - LinkedIn icon button → https://www.linkedin.com/in/shilopaz/
+  - Gmail icon button → mailto:Shilopaz5@gmail.com
+  - Phone icon button → tel:0542172796 (on desktop, expose the number as text next to the icon)
+
+### 2. Update right column
+- Remove "Tel Aviv · Remote"
+- Remove "Available Q1 2026"
+- Keep copyright: "© 2026 Shilo Paz"
+
+### 3. Styling
+- Match the existing dark theme
+- Use the design system tokens (foreground, background, muted-foreground, border)
+- Buttons should be subtle icon buttons with labels where appropriate
+- Ensure mobile responsiveness: stack or wrap buttons on small screens
