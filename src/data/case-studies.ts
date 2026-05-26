@@ -2,6 +2,8 @@ import glassesUsaLogo from "@/assets/logos/glasses-usa.svg";
 import maytronicsLogo from "@/assets/logos/maytronics.svg";
 import verlioLogo from "@/assets/logos/verlio.svg";
 import verlioHero from "@/assets/case-studies/verlio-hero.mov";
+import verlioStep1 from "@/assets/case-studies/verlio-step-1.mov";
+import verlioStep2 from "@/assets/case-studies/verlio-step-2.mov";
 import lesubletLogo from "@/assets/logos/lesublet.svg";
 import glassesUsaHero from "@/assets/case-studies/glassesusa-hero.png";
 import glassesUsaStep1 from "@/assets/case-studies/glassesusa-step-1.png";
@@ -61,7 +63,7 @@ export type CaseStudy = {
   solution: {
     headline: string;
     body: string;
-    steps: { title: string; body: string; media?: "video" | "image"; image?: string }[];
+    steps: { title: string; body: string; media?: "video" | "image"; image?: string; video?: string }[];
   };
   results: { headline: string; body: string; metrics: { label: string; value: string }[] };
   overview?: { about: string; project: string; goal: string };
@@ -271,11 +273,13 @@ export const caseStudies: CaseStudy[] = [
           title: "Signup",
           body: "Users introduce themselves to the AI agent, including their interests, hobbies, and daily routine, allowing for a personalized learning experience from the start.",
           media: "video",
+          video: verlioStep1,
         },
         {
           title: "Personal feel",
           body: "The AI teacher greets the user, checks in on their progress, and summarizes the last lesson, enabling a seamless continuation of learning from where they left off.",
           media: "video",
+          video: verlioStep2,
         },
       ],
     },
