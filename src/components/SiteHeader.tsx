@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { ContactModal } from "@/components/ContactModal";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
@@ -33,15 +35,17 @@ export function SiteHeader() {
           <a href="/#about" className="hover:text-foreground transition-colors">
             About
           </a>
-          <a
-            href="mailto:hello@shilopaz.com"
+          <button
+            type="button"
+            onClick={() => setContactOpen(true)}
             className="hidden sm:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-1.5 font-medium hover:opacity-90 transition-opacity"
           >
             Contact
             <span aria-hidden>↗</span>
-          </a>
+          </button>
         </nav>
       </div>
+      <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
     </header>
   );
 }
