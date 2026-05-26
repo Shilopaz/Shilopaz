@@ -245,16 +245,37 @@ function CaseStudyPage() {
                   {item.media === "carousel" ? (
                     <div className="-mx-5 px-5 overflow-x-auto">
                       <div className="flex gap-4 md:gap-6 snap-x snap-mandatory">
-                        {[0, 1, 2].map((k) => (
-                          <div
-                            key={k}
-                            className="snap-start shrink-0 w-[80%] sm:w-[55%] md:w-[40%]"
-                          >
-                            <ImagePlaceholder width={800} height={1000} ratio="4:5" />
-                          </div>
-                        ))}
+                        {item.images?.length
+                          ? item.images.map((src, k) => (
+                              <div
+                                key={k}
+                                className="snap-start shrink-0 w-[80%] sm:w-[55%] md:w-[40%]"
+                              >
+                                <img
+                                  src={src}
+                                  alt=""
+                                  loading="lazy"
+                                  className="aspect-[4/5] w-full rounded-2xl object-cover border border-border/60"
+                                />
+                              </div>
+                            ))
+                          : [0, 1, 2].map((k) => (
+                              <div
+                                key={k}
+                                className="snap-start shrink-0 w-[80%] sm:w-[55%] md:w-[40%]"
+                              >
+                                <ImagePlaceholder width={800} height={1000} ratio="4:5" />
+                              </div>
+                            ))}
                       </div>
                     </div>
+                  ) : item.image ? (
+                    <img
+                      src={item.image}
+                      alt=""
+                      loading="lazy"
+                      className="aspect-[16/9] w-full rounded-2xl object-cover border border-border/60"
+                    />
                   ) : (
                     <ImagePlaceholder width={1600} height={900} ratio="16:9" />
                   )}
