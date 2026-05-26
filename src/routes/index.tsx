@@ -128,11 +128,10 @@ function Index() {
                 About
               </div>
               <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-balance">
-                Eight years designing for growth.
+                Five years designing for growth.
               </h2>
               <p className="mt-6 text-muted-foreground">
-                I partner with product, engineering and marketing to ship experiences
-                that ship a number — not a Dribbble shot.
+                Collaborating with product managers, developers, and marketing teams to deliver high-performing products that drive measurable results.
               </p>
             </div>
           </Reveal>
