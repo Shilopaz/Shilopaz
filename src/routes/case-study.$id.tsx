@@ -160,11 +160,23 @@ function CaseStudyPage() {
         <section className="py-24 md:py-28 border-t border-border/60">
           <div className="mx-auto max-w-6xl px-5">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-              {Array.from({ length: study.gallery.count }).map((_, i) => (
-                <Reveal key={i} delay={i * 0.05}>
-                  <ImagePlaceholder width={1000} height={1000} ratio="1:1" />
-                </Reveal>
-              ))}
+              {Array.from({ length: study.gallery.count }).map((_, i) => {
+                const src = study.gallery?.images?.[i];
+                return (
+                  <Reveal key={i} delay={i * 0.05}>
+                    {src ? (
+                      <img
+                        src={src}
+                        alt=""
+                        loading="lazy"
+                        className="aspect-square w-full rounded-2xl object-cover border border-border/60"
+                      />
+                    ) : (
+                      <ImagePlaceholder width={1000} height={1000} ratio="1:1" />
+                    )}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </section>

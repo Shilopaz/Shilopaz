@@ -6,6 +6,16 @@ import glassesUsaHero from "@/assets/case-studies/glassesusa-hero.png";
 import maytronicsHero from "@/assets/case-studies/maytronics-hero.png";
 import lesubletHero from "@/assets/case-studies/lesublet-hero.png";
 import lesubletMarketingHero from "@/assets/case-studies/lesublet-marketing-hero.png";
+import lesubletMarketing1 from "@/assets/case-studies/lesublet-marketing-1.png";
+import lesubletMarketing2 from "@/assets/case-studies/lesublet-marketing-2.png";
+import lesubletMarketing3 from "@/assets/case-studies/lesublet-marketing-3.png";
+import lesubletMarketing4 from "@/assets/case-studies/lesublet-marketing-4.png";
+import lesubletMarketing5 from "@/assets/case-studies/lesublet-marketing-5.png";
+import lesubletMarketing6 from "@/assets/case-studies/lesublet-marketing-6.png";
+import lesubletMarketing7 from "@/assets/case-studies/lesublet-marketing-7.png";
+import lesubletMarketing8 from "@/assets/case-studies/lesublet-marketing-8.png";
+import lesubletMarketing9 from "@/assets/case-studies/lesublet-marketing-9.png";
+import lesubletMarketing10 from "@/assets/case-studies/lesublet-marketing-10.png";
 
 export type CaseStudy = {
   id: string;
@@ -33,7 +43,7 @@ export type CaseStudy = {
   heroMedia?: { kind: "video"; src?: string };
   hideResults?: boolean;
   layout?: "gallery";
-  gallery?: { count: number };
+  gallery?: { count: number; images?: string[] };
   resultsExtra?: { headline: string; body: string };
 };
 
@@ -310,7 +320,21 @@ export const caseStudies: CaseStudy[] = [
     description:
       "Modular brand and content system that 5×'d organic reach and dropped campaign turnaround from 3 days to 4 hours.",
     layout: "gallery",
-    gallery: { count: 6 },
+    gallery: {
+      count: 10,
+      images: [
+        lesubletMarketing1,
+        lesubletMarketing2,
+        lesubletMarketing3,
+        lesubletMarketing4,
+        lesubletMarketing5,
+        lesubletMarketing6,
+        lesubletMarketing7,
+        lesubletMarketing8,
+        lesubletMarketing9,
+        lesubletMarketing10,
+      ],
+    },
     overview: {
       about:
         "Creating a unified design language for use across the web app, marketing campaigns, and social media platforms.",
