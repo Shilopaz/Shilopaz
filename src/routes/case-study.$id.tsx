@@ -231,7 +231,7 @@ function CaseStudyPage() {
           </div>
 
           <Reveal delay={0.3}>
-            <p className="mt-6 text-center text-sm text-muted-foreground uppercase tracking-[0.2em]">
+            <p className="mt-6 text-xs text-muted-foreground tracking-wide">
               Results per month
             </p>
           </Reveal>
