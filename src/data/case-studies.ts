@@ -3,6 +3,9 @@ import maytronicsLogo from "@/assets/logos/maytronics.svg";
 import verlioLogo from "@/assets/logos/verlio.svg";
 import lesubletLogo from "@/assets/logos/lesublet.svg";
 import glassesUsaHero from "@/assets/case-studies/glassesusa-hero.png";
+import maytronicsHero from "@/assets/case-studies/maytronics-hero.png";
+import lesubletHero from "@/assets/case-studies/lesublet-hero.png";
+import lesubletMarketingHero from "@/assets/case-studies/lesublet-marketing-hero.png";
 
 export type CaseStudy = {
   id: string;
