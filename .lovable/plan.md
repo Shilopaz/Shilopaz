@@ -1,28 +1,34 @@
 ## Goal
-Restructure the Solution steps on case study pages so each step is a single stacked column: text on top (left-aligned), image below at 16:9 (1600×900) on all viewports.
+Add the uploaded Lesublet assets (1 wireframe, 3 design-language illustrations, 6 final-design screens) and wire them into the Lesublet case study's Process section so the carousels and the wireframe step show real images instead of placeholders.
 
-## Changes
+## Asset copy
+Copy uploads → `src/assets/case-studies/`:
+- `Lesublet- wireframe.png` → `lesublet-wireframe.png`
+- `Lesublet- Design language image 1..3.png` → `lesublet-design-language-1..3.png`
+- `Lesublet- Final Design image 1..6.png` → `lesublet-final-design-1..6.png`
 
-### `src/routes/case-study.$id.tsx` — Solution section (`showSolution` block)
-Replace the current `grid md:grid-cols-2 ... items-center` (with alternating reverse order) with a stacked block per step:
+## `src/data/case-studies.ts`
+1. Import all 10 new assets.
+2. Extend the `process` item type to accept optional media payloads:
+   ```ts
+   process?: {
+     title: string;
+     body: string;
+     media: "carousel" | "image";
+     image?: string;        // for media: "image"
+     images?: string[];     // for media: "carousel"
+   }[];
+   ```
+3. Update the Lesublet `process` entries:
+   - Wireframes → `media: "image"`, `image: lesubletWireframe`
+   - Design language → `images: [dl1, dl2, dl3]`
+   - Final design → `images: [fd1..fd6]`
 
-```
-<div class="max-w-3xl">           ← text block, left-aligned
-  Step 0X
-  <h3> step.title </h3>
-  <p>  step.body  </p>
-</div>
-<div class="mt-8">                ← media block, 16:9 on all viewports
-  MockupFrame / VideoPlaceholder  (aspect="aspect-[16/9]")
-</div>
-```
+## `src/routes/case-study.$id.tsx` (Process render only)
+- Carousel branch: if `item.images?.length`, map them to `<img src=... className="aspect-[4/5] w-full rounded-2xl object-cover border border-border/60" />` inside the existing snap-x carousel; otherwise fall back to current 3× `ImagePlaceholder`.
+- Image branch: if `item.image`, render `<img src={item.image} className="aspect-[16/9] w-full rounded-2xl object-cover border border-border/60" />`; otherwise current `ImagePlaceholder`.
 
-Details:
-- Remove the `i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""` alternating logic — every step uses text → image order.
-- Pass `aspect="aspect-[16/9]"` to `MockupFrame` and `VideoPlaceholder`.
-- Keep the existing gradient + emoji rotation and the `Reveal` wrapper.
-- Text stays in `max-w-3xl`; image stretches `w-full` to the section's container.
-
-### Out of scope
-- Process section, Hero, Gallery, Problem, Results, Next — unchanged.
-- No data or component edits (`MockupFrame` / `VideoPlaceholder` already accept `aspect`).
+## Out of scope
+- No changes to Solution/Results/Hero/Gallery.
+- No changes to other case studies.
+- Lesublet-marketing gallery stays as-is.
