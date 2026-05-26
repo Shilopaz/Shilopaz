@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
+import { ImagePlaceholder } from "@/components/case-study/ImagePlaceholder";
 import { getCaseStudy, getNextCaseStudy, type CaseStudy } from "@/data/case-studies";
 
 export const Route = createFileRoute("/case-study/$id")({
@@ -34,6 +35,13 @@ export const Route = createFileRoute("/case-study/$id")({
 function CaseStudyPage() {
   const { study } = Route.useLoaderData() as { study: CaseStudy };
   const next = getNextCaseStudy(study.id);
+
+  const hasProcess = !!study.process?.length;
+  // Section numbering: Problem is always 01. Process (if present) is 02.
+  // Solution becomes 03 when process exists, else 02. Results follows.
+  const solutionIndex = hasProcess ? 3 : 2;
+  const resultsIndex = hasProcess ? 4 : 3;
+  const showSolution = !hasProcess; // Maytronics replaces Solution with Process
 
   return (
     <div className="relative min-h-screen">
