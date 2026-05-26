@@ -245,7 +245,7 @@ export const caseStudies: CaseStudy[] = [
     logo: verlioLogo,
     description:
       "Designed the core analytics surface — turning dense AI output into a calm, decision-ready interface used by ops and revenue teams.",
-    heroMedia: { kind: "video" },
+    heroMedia: { kind: "video", src: verlioHero },
     hideResults: true,
     overview: {
       about:
