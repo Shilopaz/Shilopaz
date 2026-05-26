@@ -250,6 +250,7 @@ export const caseStudies: CaseStudy[] = [
       "Designed the core analytics surface — turning dense AI output into a calm, decision-ready interface used by ops and revenue teams.",
     heroMedia: { kind: "video", src: verlioHero },
     hideResults: true,
+    cta: { label: "Try Verlio", href: "https://verlio.app/app" },
     overview: {
       about:
         "Verlio is an AI Spanish-English teacher designed to make learning Spanish simple, accessible, and flexible. The teacher adapts to the user's level and focuses on topics the user actually wants to discuss.",
