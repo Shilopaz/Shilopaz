@@ -6,16 +6,12 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-5 py-24">
         <div className="grid md:grid-cols-[1.4fr_1fr] gap-12 items-end">
           <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-6">
+            <div className="text-xs uppercase tracking-[0.3em] text-white mb-6">
               Let's build something
             </div>
-            <h2 className="text-5xl md:text-7xl font-semibold tracking-tight text-balance">
+            <h2 className="text-5xl md:text-7xl font-semibold tracking-tight text-balance text-white">
               Want to <span className="text-accent-gradient">hear more</span>?
             </h2>
-            <p className="mt-6 text-lg text-muted-foreground max-w-xl">
-              I work with teams who care about the metric on the other side of the pixel.
-              Open for select engagements in 2026.
-            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="https://www.linkedin.com/in/shilopaz/"
@@ -45,8 +41,8 @@ export function SiteFooter() {
               </a>
             </div>
           </div>
-          <div className="text-sm text-muted-foreground md:text-right">
-            <div className="text-xs">© {new Date().getFullYear()} Shilo Paz</div>
+          <div className="text-xs text-white md:text-right">
+            <div>© {new Date().getFullYear()} Shilo Paz</div>
           </div>
         </div>
       </div>
