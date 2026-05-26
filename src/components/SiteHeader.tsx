@@ -38,23 +38,68 @@ export function SiteHeader() {
           Shilo Paz
         </Link>
         <nav className="flex items-center gap-7 text-sm text-muted-foreground">
-          <a href="/#work" className="hover:text-foreground transition-colors">
+          {/* Desktop nav */}
+          <a href="/#work" className="hidden md:block hover:text-foreground transition-colors">
             Work
           </a>
-          <a href="/#about" className="hover:text-foreground transition-colors">
+          <a href="/#about" className="hidden md:block hover:text-foreground transition-colors">
             About
           </a>
           <button
             type="button"
             onClick={() => setContactOpen(true)}
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-foreground text-background px-3 sm:px-4 py-1.5 font-medium hover:opacity-90 transition-opacity text-xs sm:text-sm"
+            className="hidden md:inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-foreground text-background px-3 sm:px-4 py-1.5 font-medium hover:opacity-90 transition-opacity text-xs sm:text-sm"
           >
             Contact
             <span aria-hidden>↗</span>
           </button>
+
+          {/* Mobile drawer */}
+          <Drawer>
+            <DrawerTrigger asChild>
+              <button
+                type="button"
+                aria-label="Open menu"
+                className="md:hidden inline-flex items-center justify-center p-2 rounded-full hover:bg-secondary transition-colors"
+              >
+                <Menu size={20} />
+              </button>
+            </DrawerTrigger>
+            <DrawerContent className="bg-background border-border">
+              <DrawerHeader className="flex items-center justify-between">
+                <DrawerTitle className="text-left text-foreground">Menu</DrawerTitle>
+                <DrawerClose asChild>
+                  <button
+                    type="button"
+                    aria-label="Close menu"
+                    className="inline-flex items-center justify-center p-2 rounded-full hover:bg-secondary transition-colors"
+                  >
+                    <X size={20} />
+                  </button>
+                </DrawerClose>
+              </DrawerHeader>
+              <div className="flex flex-col gap-2 p-4 pb-8">
+                <a
+                  href="/#work"
+                  className="text-lg font-medium text-foreground py-3 px-4 rounded-lg hover:bg-secondary transition-colors"
+                >
+                  Work
+                </a>
+                <a
+                  href="/#about"
+                  className="text-lg font-medium text-foreground py-3 px-4 rounded-lg hover:bg-secondary transition-colors"
+                >
+                  About
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
+                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-foreground text-background px-6 py-3 font-medium hover:opacity-90 transition-opacity text-base"
+                >
+                  Contact
+                  <span aria-hidden>↗</span>
+                </button>
+              </div>
+            </DrawerContent>
+          </Drawer>
         </nav>
-      </div>
-      <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
-    </header>
-  );
-}
