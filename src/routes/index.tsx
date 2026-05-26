@@ -87,9 +87,9 @@ function Index() {
                 <Link
                   to="/case-study/$id"
                   params={{ id: c.id }}
-                  className="group block"
+                  className="group block h-full"
                 >
-                  <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-[#0b0b10] flex flex-col">
+                  <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-[#0b0b10] flex flex-col">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.08),transparent_60%)]" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_90%,rgba(0,0,0,0.55),transparent_55%)]" />
                     <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-black/40" />
