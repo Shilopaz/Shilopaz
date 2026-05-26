@@ -10,7 +10,7 @@ export function SiteFooter() {
               Let's build something
             </div>
             <h2 className="text-5xl md:text-7xl font-semibold tracking-tight text-balance text-white">
-              Want to <span className="text-accent-gradient">hear more</span>?
+              Want to hear more?
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
