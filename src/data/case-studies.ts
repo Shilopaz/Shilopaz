@@ -16,6 +16,8 @@ import lesubletMarketing7 from "@/assets/case-studies/lesublet-marketing-7.png";
 import lesubletMarketing8 from "@/assets/case-studies/lesublet-marketing-8.png";
 import lesubletMarketing9 from "@/assets/case-studies/lesublet-marketing-9.png";
 import lesubletMarketing10 from "@/assets/case-studies/lesublet-marketing-10.png";
+import lesubletMarketing11 from "@/assets/case-studies/lesublet-marketing-11.png";
+import lesubletMarketing12 from "@/assets/case-studies/lesublet-marketing-12.png";
 
 export type CaseStudy = {
   id: string;
@@ -321,7 +323,7 @@ export const caseStudies: CaseStudy[] = [
       "Modular brand and content system that 5×'d organic reach and dropped campaign turnaround from 3 days to 4 hours.",
     layout: "gallery",
     gallery: {
-      count: 10,
+      count: 12,
       images: [
         lesubletMarketing1,
         lesubletMarketing2,
@@ -333,6 +335,8 @@ export const caseStudies: CaseStudy[] = [
         lesubletMarketing8,
         lesubletMarketing9,
         lesubletMarketing10,
+        lesubletMarketing11,
+        lesubletMarketing12,
       ],
     },
     overview: {
