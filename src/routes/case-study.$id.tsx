@@ -67,24 +67,6 @@ function CaseStudyPage() {
               {study.subtitle}
             </p>
           </Reveal>
-
-          <Reveal delay={0.35}>
-            <dl className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-6 border-t border-border/60 pt-8 text-sm">
-              {[
-                ["Role", study.role],
-                ["Timeline", study.timeline],
-                ["Platform", study.platform],
-                ["Impact", study.impact],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                    {k}
-                  </dt>
-                  <dd className="text-foreground/90 leading-snug">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
         </div>
       </section>
 
