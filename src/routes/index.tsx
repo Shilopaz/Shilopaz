@@ -103,13 +103,16 @@ function Index() {
                         className="h-10 md:h-12 w-auto max-w-[55%] object-contain opacity-95 transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </div>
-                    <div className="relative px-8 pb-8 pt-6 border-t border-white/20">
-                      <h3 className="text-lg md:text-xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors line-clamp-1">
-                        {c.title}
-                      </h3>
-                      <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed line-clamp-3">
-                        {c.subtitle}
-                      </p>
+                    <div className="relative pb-8">
+                      <div className="mx-8 border-t border-white/20" />
+                      <div className="px-8 pt-6">
+                        <h3 className="text-lg md:text-xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors line-clamp-1">
+                          {c.title}
+                        </h3>
+                        <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed line-clamp-3">
+                          {c.subtitle}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </Link>
