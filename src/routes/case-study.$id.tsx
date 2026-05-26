@@ -92,6 +92,20 @@ function CaseStudyPage() {
             </p>
           </Reveal>
 
+          {study.cta && (
+            <Reveal delay={0.3}>
+              <a
+                href={study.cta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
+              >
+                {study.cta.label}
+                <span aria-hidden>→</span>
+              </a>
+            </Reveal>
+          )}
+
           <Reveal delay={0.35} className="mt-6 flex-1 min-h-0 pb-8">
             <div className="h-full">
               {study.heroMedia?.kind === "video" ? (
