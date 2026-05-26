@@ -5,6 +5,12 @@ import lesubletLogo from "@/assets/logos/lesublet.svg";
 import glassesUsaHero from "@/assets/case-studies/glassesusa-hero.png";
 import glassesUsaStep1 from "@/assets/case-studies/glassesusa-step-1.png";
 import glassesUsaStep2 from "@/assets/case-studies/glassesusa-step-2.png";
+import maytronicsWireframe from "@/assets/case-studies/maytronics-wireframe.png";
+import maytronicsDesignLanguage1 from "@/assets/case-studies/maytronics-design-language-1.png";
+import maytronicsDesignLanguage2 from "@/assets/case-studies/maytronics-design-language-2.png";
+import maytronicsDesignLanguage3 from "@/assets/case-studies/maytronics-design-language-3.png";
+import maytronicsDesignLanguage4 from "@/assets/case-studies/maytronics-design-language-4.png";
+import maytronicsDesignSystem from "@/assets/case-studies/maytronics-design-system.png";
 import maytronicsHero from "@/assets/case-studies/maytronics-hero.png";
 import lesubletHero from "@/assets/case-studies/lesublet-hero.png";
 import lesubletMarketingHero from "@/assets/case-studies/lesublet-marketing-hero.png";
@@ -164,17 +170,25 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Wireframe",
         body: "Defining the screens that fit user needs and business goals, in close collaboration with the development team. Making sketches and presenting them to the teams until the best direction emerges.",
-        media: "carousel",
+        media: "image",
+        image: maytronicsWireframe,
       },
       {
         title: "Design language",
         body: "We decided to go with an illustration language that feels updated and technological.",
         media: "carousel",
+        images: [
+          maytronicsDesignLanguage1,
+          maytronicsDesignLanguage2,
+          maytronicsDesignLanguage3,
+          maytronicsDesignLanguage4,
+        ],
       },
       {
         title: "Design system",
         body: "Deciding all the styles of the app — variables for colors, spacing, radii and font sizes. Designing components to keep the app consistent and easy for every designer to work on.",
         media: "image",
+        image: maytronicsDesignSystem,
       },
       {
         title: "Final design",
