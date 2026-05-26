@@ -154,6 +154,21 @@ function CaseStudyPage() {
         </div>
       </section>
 
+      {/* Gallery (1:1 grid) */}
+      {isGallery && study.gallery && (
+        <section className="py-24 md:py-28 border-t border-border/60">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+              {Array.from({ length: study.gallery.count }).map((_, i) => (
+                <Reveal key={i} delay={i * 0.05}>
+                  <ImagePlaceholder width={1000} height={1000} ratio="1:1" />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Problem */}
       {!isGallery && (
       <section className="py-24 md:py-28 border-t border-border/60">
