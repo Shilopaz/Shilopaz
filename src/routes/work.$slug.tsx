@@ -1,9 +1,7 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
-import { MetricCard } from "@/components/AnimatedNumber";
 import {
   Carousel,
   CarouselContent,
@@ -11,68 +9,37 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { getCaseStudyBySlug } from "@/lib/case-studies.functions";
-
-const studyQuery = (slug: string) =>
-  queryOptions({
-    queryKey: ["case-study", slug],
-    queryFn: () => getCaseStudyBySlug({ data: { slug } }),
-  });
+import { ImagePlaceholder } from "@/components/case-study/ImagePlaceholder";
+import { SideNav, type SideNavItem } from "@/components/case-study/SideNav";
+import { SectionHeader } from "@/components/case-study/SectionHeader";
+import { OutlinedTitle } from "@/components/case-study/OutlinedTitle";
 
 export const Route = createFileRoute("/work/$slug")({
-  loader: async ({ params, context }) => {
-    const data = await context.queryClient.ensureQueryData(studyQuery(params.slug));
-    if (!data) throw notFound();
-    return data;
-  },
-  head: ({ loaderData }) => {
-    const s = loaderData?.study;
-    if (!s) return { meta: [{ title: "Case study — Shilo Paz" }] };
-    return {
-      meta: [
-        { title: `${s.client} — ${s.title} · Shilo Paz` },
-        { name: "description", content: s.tagline ?? s.overview ?? "" },
-        { property: "og:title", content: `${s.client} — ${s.title}` },
-        { property: "og:description", content: s.tagline ?? s.overview ?? "" },
-        ...(s.cover_image_url
-          ? [
-              { property: "og:image", content: s.cover_image_url },
-              { name: "twitter:image", content: s.cover_image_url },
-            ]
-          : []),
-      ],
-    };
-  },
+  head: ({ params }) => ({
+    meta: [
+      { title: `${params.slug} — Case study · Shilo Paz` },
+      { name: "description", content: "Case study template." },
+    ],
+  }),
   component: CaseStudyPage,
-  errorComponent: ({ error }) => (
-    <div className="min-h-screen flex items-center justify-center text-muted-foreground px-5 text-center">
-      {error.message}
-    </div>
-  ),
-  notFoundComponent: () => (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-muted-foreground">
-      <p>Case study not found.</p>
-      <Link to="/work" className="underline">All work</Link>
-    </div>
-  ),
 });
 
+const SECTIONS: SideNavItem[] = [
+  { id: "overview", label: "Overview" },
+  { id: "starting-point", label: "Starting point" },
+  { id: "inspiration", label: "Inspiration" },
+  { id: "re-design", label: "Re-design" },
+  { id: "implementation", label: "Implementation" },
+];
+
 function CaseStudyPage() {
-  const { slug } = Route.useParams();
-  const { data } = useSuspenseQuery(studyQuery(slug));
-  if (!data) return null;
-  const { study, metrics, images, next } = data;
-
-  const gallery = images.filter((i) => i.kind === "gallery");
-  const fullbleed = images.filter((i) => i.kind === "fullbleed");
-  const inline = images.filter((i) => i.kind === "inline");
-
   return (
     <div className="relative min-h-screen">
       <SiteHeader />
+      <SideNav items={SECTIONS} />
 
-      {/* Hero */}
-      <section className="relative pt-36 md:pt-44 pb-12">
+      {/* ─── HERO ─────────────────────────────────────────────── */}
+      <section className="pt-36 md:pt-44 pb-16">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <Link
@@ -82,252 +49,315 @@ function CaseStudyPage() {
               <span aria-hidden>←</span> All work
             </Link>
           </Reveal>
+
           <Reveal delay={0.1}>
-            <div className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">
-              {study.client}
-              {study.year ? ` · ${study.year}` : ""}
+            <div className="mt-14 text-xs uppercase tracking-[0.3em] text-muted-foreground">
+              Client · Year
             </div>
           </Reveal>
+
           <Reveal delay={0.15}>
-            <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight leading-[1.02] text-balance max-w-5xl">
-              {study.title}
-            </h1>
+            <div className="mt-6">
+              <OutlinedTitle>Project Name</OutlinedTitle>
+            </div>
           </Reveal>
-          {study.tagline && (
-            <Reveal delay={0.25}>
-              <p className="mt-6 max-w-2xl text-lg md:text-xl text-muted-foreground">
-                {study.tagline}
-              </p>
-            </Reveal>
-          )}
+
+          <Reveal delay={0.25}>
+            <p className="mt-8 max-w-2xl text-lg md:text-2xl text-foreground/80 leading-snug">
+              One-line subtitle describing the project in a single, sharp
+              sentence.
+            </p>
+          </Reveal>
+
+          {/* Highlight tag row */}
           <Reveal delay={0.35}>
-            <dl className="mt-14 grid grid-cols-2 md:grid-cols-3 gap-y-8 gap-x-6 border-t border-border/60 pt-8 text-sm">
-              {[
-                ["Role", study.role],
-                ["Year", study.year],
-                ["Duration", study.duration],
-              ]
-                .filter(([, v]) => !!v)
-                .map(([k, v]) => (
-                  <div key={k as string}>
-                    <dt className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                      {k}
-                    </dt>
-                    <dd className="text-foreground/90 leading-snug">{v}</dd>
-                  </div>
-                ))}
+            <div className="mt-10 flex flex-wrap gap-3">
+              {["Tag one", "Tag two", "Tag three"].map((t) => (
+                <span
+                  key={t}
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-foreground/80"
+                >
+                  <span className="size-5 rounded-full bg-muted inline-block" />
+                  {t}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+
+          {/* Meta row */}
+          <Reveal delay={0.45}>
+            <dl className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-6 border-t border-border pt-8 text-sm">
+              {["Role", "Year", "Duration", "Client"].map((k) => (
+                <div key={k}>
+                  <dt className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
+                    {k}
+                  </dt>
+                  <dd className="text-foreground/90">—</dd>
+                </div>
+              ))}
             </dl>
           </Reveal>
         </div>
       </section>
 
-      {study.cover_image_url && (
-        <section className="mx-auto max-w-6xl px-5">
+      {/* ─── COVER ────────────────────────────────────────────── */}
+      <section className="pb-24 md:pb-32">
+        <div className="mx-auto max-w-6xl px-5">
           <Reveal>
-            <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-border/60">
-              <img
-                src={study.cover_image_url}
-                alt={study.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </Reveal>
-        </section>
-      )}
-
-      {metrics.length > 0 && (
-        <section className="py-24 md:py-32">
-          <div className="mx-auto max-w-6xl px-5">
-            <Reveal>
-              <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                Key metrics
-              </div>
-              <h2 className="text-3xl md:text-5xl font-semibold tracking-tight max-w-3xl text-balance">
-                Quantifiable proof.
-              </h2>
-            </Reveal>
-            <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {metrics.map((m, i) => (
-                <MetricCard
-                  key={m.id}
-                  index={i}
-                  value={Number(m.value)}
-                  prefix={m.prefix ?? undefined}
-                  suffix={m.suffix ?? undefined}
-                  label={m.label}
-                  sublabel={m.sublabel ?? undefined}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {[
-        ["Overview", study.overview],
-        ["Challenge", study.challenge],
-        ["Solution", study.solution],
-      ].map(([title, body], i) =>
-        body ? (
-          <section
-            key={title as string}
-            className="py-24 md:py-28 border-t border-border/60"
-          >
-            <div className="mx-auto max-w-6xl px-5 grid md:grid-cols-[1fr_1.6fr] gap-12 md:gap-20">
-              <Reveal>
-                <div className="sticky top-32">
-                  <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                    0{i + 1} · {title}
-                  </div>
-                  <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
-                    {title}
-                  </h2>
-                </div>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="text-lg text-foreground/85 leading-relaxed whitespace-pre-wrap">
-                  {body}
-                </p>
-              </Reveal>
-            </div>
-          </section>
-        ) : null,
-      )}
-
-      {gallery.length > 0 && (
-        <section className="py-24 md:py-28 border-t border-border/60">
-          <div className="mx-auto max-w-6xl px-5">
-            <Reveal>
-              <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                Process
-              </div>
-              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-10">
-                Behind the scenes.
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <Carousel opts={{ align: "start", loop: true }} className="w-full">
-                <CarouselContent>
-                  {gallery.map((img) => (
-                    <CarouselItem
-                      key={img.id}
-                      className="md:basis-2/3 lg:basis-1/2"
-                    >
-                      <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-border/60">
-                        <img
-                          src={img.image_url}
-                          alt={img.caption ?? ""}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      {img.caption && (
-                        <p className="mt-3 text-sm text-muted-foreground">{img.caption}</p>
-                      )}
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-              </Carousel>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {fullbleed.map((img) => (
-        <section key={img.id} className="py-12">
-          <Reveal>
-            <img
-              src={img.image_url}
-              alt={img.caption ?? ""}
-              className="w-full h-auto object-cover"
+            <ImagePlaceholder
+              width={2400}
+              height={1500}
+              ratio="16:10"
+              note="Hero cover · JPG ≤ 500 KB"
             />
-            {img.caption && (
-              <div className="mx-auto max-w-6xl px-5 mt-3 text-sm text-muted-foreground">
-                {img.caption}
-              </div>
-            )}
           </Reveal>
-        </section>
-      ))}
+        </div>
+      </section>
 
-      {inline.length > 0 && (
-        <section className="py-12">
-          <div className="mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-6">
-            {inline.map((img) => (
-              <Reveal key={img.id}>
-                <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-border/60">
-                  <img
-                    src={img.image_url}
-                    alt={img.caption ?? ""}
-                    className="w-full h-full object-cover"
+      {/* ─── 01 · OVERVIEW ────────────────────────────────────── */}
+      <Section id="overview">
+        <SectionHeader index={1} title="Overview" eyebrow="About" />
+        <div className="grid md:grid-cols-3 gap-10 md:gap-12">
+          {["About the client", "The project", "Goal"].map((h, i) => (
+            <Reveal key={h} delay={i * 0.08}>
+              <div>
+                <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-3">
+                  {h}
+                </h3>
+                <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
+                  Paragraph placeholder. Replace with body copy.
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* ─── 02 · STARTING POINT ──────────────────────────────── */}
+      <Section id="starting-point" bordered>
+        <SectionHeader index={2} title="Starting point" eyebrow="Where it began" />
+
+        <Reveal>
+          <Carousel opts={{ align: "start", loop: true }} className="w-full">
+            <CarouselContent>
+              {Array.from({ length: 4 }).map((_, i) => (
+                <CarouselItem key={i} className="md:basis-2/3 lg:basis-1/2">
+                  <ImagePlaceholder
+                    width={1600}
+                    height={1000}
+                    ratio="16:10"
+                    note={`Slide ${i + 1} · JPG`}
                   />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+        </Reveal>
+
+        <div className="mt-20 grid md:grid-cols-2 gap-10 md:gap-16">
+          <CompareBlock variant="x" label="Old" body="What used to be." />
+          <CompareBlock variant="v" label="New" body="What we shipped." />
+        </div>
+      </Section>
+
+      {/* ─── 03 · INSPIRATION ─────────────────────────────────── */}
+      <Section id="inspiration" bordered>
+        <SectionHeader index={3} title="Inspiration" eyebrow="Look & feel" />
+        <Reveal>
+          <p className="max-w-2xl text-base md:text-lg text-foreground/75 leading-relaxed mb-12">
+            Short paragraph describing the visual concept and references.
+          </p>
+        </Reveal>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Reveal key={i} delay={i * 0.05}>
+              <ImagePlaceholder
+                width={1200}
+                height={1200}
+                ratio="1:1"
+                note={`Tile ${i + 1}`}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* ─── 04 · RE-DESIGN ───────────────────────────────────── */}
+      <Section id="re-design" bordered>
+        <SectionHeader index={4} title="Re-design" eyebrow="Decisions" />
+
+        {/* Color palette */}
+        <Reveal>
+          <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-6">
+            Color palette
+          </h3>
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 mb-20">
+            {[
+              "#5DD9A5",
+              "#143B83",
+              "#13BF91",
+              "#E7F9F6",
+              "#121728",
+              "#FFFFFF",
+            ].map((hex) => (
+              <div key={hex} className="space-y-2">
+                <div
+                  className="aspect-square rounded-xl border border-border"
+                  style={{ backgroundColor: hex }}
+                />
+                <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  {hex}
                 </div>
-                {img.caption && (
-                  <p className="mt-3 text-sm text-muted-foreground">{img.caption}</p>
-                )}
-              </Reveal>
+              </div>
             ))}
           </div>
-        </section>
-      )}
+        </Reveal>
 
-      {study.outcome && (
-        <section className="py-24 md:py-32 border-t border-border/60">
-          <div className="mx-auto max-w-4xl px-5">
-            <Reveal>
-              <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                Outcome
-              </div>
-              <p className="text-2xl md:text-3xl font-medium tracking-tight leading-snug text-balance whitespace-pre-wrap">
-                {study.outcome}
-              </p>
-            </Reveal>
-          </div>
-        </section>
-      )}
+        {/* Old vs New pair */}
+        <div className="grid md:grid-cols-2 gap-6 md:gap-10 mb-20">
+          <Reveal>
+            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-3">
+              ✗ Old
+            </div>
+            <ImagePlaceholder width={1600} height={1000} ratio="16:10" />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-3">
+              ✓ New
+            </div>
+            <ImagePlaceholder width={1600} height={1000} ratio="16:10" />
+          </Reveal>
+        </div>
 
-      {next && (
-        <section className="py-24 md:py-32 border-t border-border/60">
-          <div className="mx-auto max-w-6xl px-5">
-            <Reveal>
-              <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                Next project
-              </div>
-              <Link
-                to="/work/$slug"
-                params={{ slug: next.slug }}
-                className="group block"
-              >
-                <div className="aspect-[21/9] rounded-2xl overflow-hidden border border-border/60 relative">
-                  {next.cover_image_url ? (
-                    <img
-                      src={next.cover_image_url}
-                      alt={next.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-white/5 to-black/40" />
-                  )}
-                  <div className="absolute top-5 right-5 size-10 rounded-full glass flex items-center justify-center group-hover:scale-110 transition-transform">
-                    ↗
-                  </div>
-                </div>
-                <div className="mt-5">
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                    {next.client}
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-medium text-balance group-hover:text-accent-gradient transition-colors">
-                    {next.title}
-                  </h3>
-                </div>
-              </Link>
+        {/* Icon grid */}
+        <Reveal>
+          <h3 className="text-sm uppercase tracking-widest text-muted-foreground mb-6">
+            Iconography
+          </h3>
+        </Reveal>
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Reveal key={i} delay={i * 0.04}>
+              <ImagePlaceholder
+                width={256}
+                height={256}
+                ratio="1:1"
+                note="SVG · 256px"
+              />
             </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* ─── 05 · IMPLEMENTATION ──────────────────────────────── */}
+      <Section id="implementation" bordered>
+        <SectionHeader index={5} title="Implementation" eyebrow="In the wild" />
+      </Section>
+      <section className="pb-16">
+        <Reveal>
+          <div className="px-5 md:px-0">
+            <ImagePlaceholder
+              width={2880}
+              height={1600}
+              ratio="16:9"
+              note="Fullbleed · JPG ≤ 800 KB"
+              rounded="md:rounded-none rounded-2xl"
+            />
           </div>
-        </section>
-      )}
+        </Reveal>
+      </section>
+      <section className="pb-24 md:pb-32">
+        <div className="mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-6 md:gap-10">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <Reveal key={i} delay={i * 0.08}>
+              <ImagePlaceholder
+                width={1400}
+                height={1000}
+                ratio="7:5"
+                note={`Image ${i + 1}`}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ─── NEXT PROJECT ─────────────────────────────────────── */}
+      <section className="py-24 md:py-32 border-t border-border">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
+              Next project
+            </div>
+            <Link to="/work" className="group block">
+              <ImagePlaceholder
+                width={2400}
+                height={1029}
+                ratio="21:9"
+                note="Next project cover"
+              />
+              <div className="mt-5">
+                <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
+                  Client
+                </div>
+                <h3 className="text-2xl md:text-3xl font-medium text-balance group-hover:text-accent-gradient transition-colors">
+                  Next project title →
+                </h3>
+              </div>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
 
       <SiteFooter />
     </div>
+  );
+}
+
+function Section({
+  id,
+  bordered,
+  children,
+}: {
+  id: string;
+  bordered?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      className={`py-24 md:py-32 scroll-mt-32 ${bordered ? "border-t border-border" : ""}`}
+    >
+      <div className="mx-auto max-w-6xl px-5">{children}</div>
+    </section>
+  );
+}
+
+function CompareBlock({
+  variant,
+  label,
+  body,
+}: {
+  variant: "v" | "x";
+  label: string;
+  body: string;
+}) {
+  return (
+    <Reveal>
+      <div>
+        <div
+          className={`inline-flex items-center justify-center size-8 rounded-full mb-4 text-sm font-medium ${
+            variant === "v"
+              ? "bg-accent text-accent-foreground"
+              : "bg-muted text-muted-foreground"
+          }`}
+        >
+          {variant === "v" ? "✓" : "✗"}
+        </div>
+        <h4 className="text-xl font-semibold mb-2">{label}</h4>
+        <p className="text-base text-foreground/75 leading-relaxed">{body}</p>
+      </div>
+    </Reveal>
   );
 }

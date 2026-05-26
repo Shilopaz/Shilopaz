@@ -1,93 +1,89 @@
-# Case study system
+## Build the case study template (empty shells + image placeholders)
 
-A dynamic, content-driven case study experience: one template, infinite case studies, all editable through an admin UI backed by Lovable Cloud.
+Goal: ship the **page structure** end-to-end so the user can see the full layout. Real content + the admin CMS come later. Every text block shows a placeholder title; every image slot shows an empty box labeled with the **exact recommended dimensions**.
 
-## Page architecture
+### What gets built
 
-Three new routes:
+A single dynamic route `/work/$slug` rewritten to match the asafovdat/BeyondMinds structure. For now it just renders the static template (no DB read yet); we wire content in a later pass.
+
+### Page anatomy
 
 ```text
-/work                   → Index grid of all published case studies
-/work/$slug             → Dynamic case study detail page
-/admin/case-studies     → Auth-gated CMS to create / edit / upload
+┌────────────────────────────────────────────────────────────┐
+│ side nav (desktop)   HERO                                  │
+│ · Overview           ╔════════════════════════════╗        │
+│ · Starting point     ║  PROJECT NAME              ║ ← outlined title
+│ · Inspiration        ╚════════════════════════════╝        │
+│ · Re-Design          subtitle / one-liner                  │
+│ · Implementation     [🟢 tag]  [⚡ tag]  [👤 tag]           │
+│                      ┌──── COVER IMAGE ────┐               │
+│                      │ 2400 × 1500 (16:10) │               │
+│                      └─────────────────────┘               │
+│                                                            │
+│                      ── 01 · Overview ──                   │
+│                      ┌ About ┬ Project ┬ Goal ┐  (3 col)   │
+│                      │ ····· │ ······· │ ···· │            │
+│                      └───────┴─────────┴──────┘            │
+│                                                            │
+│                      ── 02 · Starting point ──             │
+│                      [carousel — 1600 × 1000 per slide]    │
+│                      ┌── compare ──┐  ┌── compare ──┐      │
+│                      │ ✗ Old       │  │ ✓ New       │      │
+│                      └─────────────┘  └─────────────┘      │
+│                                                            │
+│                      ── 03 · Inspiration ──                │
+│                      [image grid — 1200 × 1200 square]     │
+│                                                            │
+│                      ── 04 · Re-Design ──                  │
+│                      [color palette swatches]              │
+│                      [old vs new pair — 1600 × 1000]       │
+│                      [icon grid 6×]                        │
+│                                                            │
+│                      ── 05 · Implementation ──             │
+│                      [fullbleed — 2880 × 1600]             │
+│                      [2-up grid — 1400 × 1000 each]        │
+│                                                            │
+│                      ── Next project →                     │
+└────────────────────────────────────────────────────────────┘
 ```
 
-The existing `Work` section on `/` becomes a curated preview (3–4 featured) that links into `/work` and individual `/work/$slug` pages.
+### Recommended image sizes (shown inline on each placeholder)
 
-## Detail page layout (Apple-minimal)
+| Slot                         | Recommended size (px) | Ratio  | Notes                              |
+| ---------------------------- | --------------------- | ------ | ---------------------------------- |
+| Hero cover                   | **2400 × 1500**       | 16:10  | JPG, ≤ 500 KB                      |
+| Highlight tag icon           | **400 × 400**         | 1:1    | PNG/SVG, transparent ok            |
+| Carousel slide               | **1600 × 1000**       | 16:10  | JPG                                |
+| Compare (Old/New) image      | **1600 × 1000**       | 16:10  | JPG, identical aspect on both side |
+| Inspiration grid tile        | **1200 × 1200**       | 1:1    | JPG                                |
+| 2-up gallery image           | **1400 × 1000**       | 7:5    | JPG                                |
+| Fullbleed band               | **2880 × 1600**       | 16:9-ish | JPG, ≤ 800 KB                    |
+| Icon                         | **256 × 256**         | 1:1    | SVG preferred                      |
+| Next-project cover           | same as Hero cover    | 16:10  | reused                             |
 
-Long-form, generous whitespace, type-led. Sections render in this order, each fading in on scroll:
+All max width caps at 2880 px so retina screens stay crisp without bloating bundles. Aim for JPG quality 80; use PNG/SVG only for icons or transparent assets.
 
-1. **Hero** — client name (eyebrow), big project title, one-line tagline, year + role + duration meta row, full-bleed cover image with subtle parallax.
-2. **Overview** — short paragraph framing what the project is.
-3. **Challenge** — what problem existed before.
-4. **Solution** — how it was solved (rich text + inline images).
-5. **Animated metrics** — 3–4 KPI cards. Numbers count up when scrolled into view (`+240%`, `2.4M`, `0.8s`). Big type, thin labels, no chart junk.
-6. **Process gallery** — horizontal swipeable carousel of process shots with captions.
-7. **Image showcase blocks** — full-bleed images interleaved with text, optional side-by-side pairs.
-8. **Outcome** — closing reflection / testimonial pull-quote.
-9. **Next case study** — auto-link to the next published study to keep users browsing.
+### Components I'll add
 
-Sticky minimal progress bar at the top showing scroll position through the case study.
+- `src/components/case-study/SideNav.tsx` — sticky vertical nav with rotated labels + IntersectionObserver active state.
+- `src/components/case-study/OutlinedTitle.tsx` — huge `-webkit-text-stroke` headline with solid fallback.
+- `src/components/case-study/ImagePlaceholder.tsx` — dashed-border box that prints the recommended dimensions inside it (e.g. `2400 × 1500 · 16:10`).
+- `src/components/case-study/SectionHeader.tsx` — `01 · Overview` style numbered heading.
+- Block primitives (presentational only, no data yet):
+  `TextColumns`, `Compare`, `ColorPalette`, `Carousel` (wraps existing embla), `ImageGrid`, `Fullbleed`, `Quote`.
 
-## Content model
+### What I'm NOT touching this round
 
-One table per concern, keeps the schema flexible:
+- Admin CMS, login, auth, server functions for the new model.
+- Database migration for new tables. The current tables stay; the route just renders a static template.
+- Home page wiring / nav links to `/work`.
 
-`case_studies`
-- `id`, `slug` (unique), `title`, `client`, `tagline`
-- `role`, `year`, `duration`
-- `cover_image_url`, `accent_color`
-- `overview`, `challenge`, `solution` (long text / markdown)
-- `outcome`, `status` (`draft` | `published`), `published_at`
-- `display_order` (for index sort)
+When you're happy with the template's look, we'll do the DB + CMS pass and plug real content in.
 
-`case_study_metrics`
-- `id`, `case_study_id`, `value` (e.g. `240`), `prefix` (`+`), `suffix` (`%`), `label`, `display_order`
+### Tech notes
 
-`case_study_images`
-- `id`, `case_study_id`, `image_url`, `caption`, `kind` (`gallery` | `inline` | `fullbleed`), `display_order`
-
-Images upload to a public `case-studies` storage bucket. Admin gets drag-to-reorder, delete, and caption edit.
-
-## Animation system
-
-- **Scroll reveals** — sections fade + translate up using a shared `Reveal` component (Intersection Observer, no library bloat).
-- **Counters** — `AnimatedNumber` component that eases from 0 to target over ~1.6s once visible.
-- **Parallax cover** — slow translate on hero image as the user scrolls.
-- **Carousel** — Embla (already lightweight, shadcn-friendly), snap scrolling, keyboard + drag, dot indicators.
-- **Progress bar** — fixed top, width tied to `scrollYProgress`.
-
-All motion respects `prefers-reduced-motion`.
-
-## Admin UI
-
-`/admin/case-studies` (auth-required via Lovable Cloud):
-- List view with status pill, drag to reorder.
-- Edit view with sectioned form (meta, narrative blocks, metrics repeater, image manager with drag-drop upload).
-- "Publish / unpublish" toggle.
-- "View live" link to `/work/$slug`.
-
-## Navigation updates
-
-- Home `Work` section: pulls latest 3–4 published from DB, each card links to `/work/$slug`.
-- Header gets a `Work` link pointing to `/work` (replaces the current `#work` anchor).
-- Footer gets the same.
-
-## Technical notes
-
-- **Cloud**: enable Lovable Cloud (DB + Auth + Storage). Bucket `case-studies` set to public for image reads; writes restricted to authenticated admins via RLS.
-- **Roles**: `user_roles` table + `has_role()` security-definer function; only `admin` can write to case study tables.
-- **Data fetching**: TanStack Query default — `queryOptions` + `ensureQueryData` in loader + `useSuspenseQuery` in component. `/work` and `/work/$slug` read via public `createServerFn` using `supabaseAdmin` scoped to `status = 'published'`.
-- **SEO**: each `/work/$slug` route sets its own `head()` — title, description, `og:image` from `cover_image_url`.
-- **Slug routing**: `src/routes/work.$slug.tsx` with 404 via `notFoundComponent` when slug doesn't resolve.
-- **Carousel lib**: `embla-carousel-react` (small, already shadcn-blessed).
-
-## Build order
-
-1. Enable Lovable Cloud, create schema + storage bucket + RLS + admin role.
-2. Build admin CRUD at `/admin/case-studies` (login → list → edit → upload).
-3. Build `/work` index page reading published studies.
-4. Build `/work/$slug` detail template with all sections + animations.
-5. Wire home `Work` section + header/footer nav to the new routes.
-6. Seed one case study end-to-end to verify the flow.
+- Outlined hero: `color: transparent; -webkit-text-stroke: 1.5px currentColor;` with `@supports not` fallback.
+- Side nav active state: `IntersectionObserver` on `<section id={slug}>` with `rootMargin: "-40% 0px -55% 0px"`.
+- Smooth scroll: native `scroll-behavior: smooth` on `html`, with anchor `scroll-margin-top` to clear the fixed header.
+- `ImagePlaceholder` uses semantic tokens only (no raw colors); dashed border + centered caption.
+- Mobile: side nav collapses to a small top-of-section pill; layout becomes single column.
