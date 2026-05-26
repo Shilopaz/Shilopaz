@@ -4,10 +4,10 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
 import { MetricCard } from "@/components/AnimatedNumber";
-import { getCaseStudy, getNextCaseStudy } from "@/data/case-studies";
+import { getCaseStudy, getNextCaseStudy, type CaseStudy } from "@/data/case-studies";
 
 export const Route = createFileRoute("/case-study/$id")({
-  loader: ({ params }) => {
+  loader: ({ params }): { study: CaseStudy } => {
     const study = getCaseStudy(params.id);
     if (!study) throw notFound();
     return { study };
