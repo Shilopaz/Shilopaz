@@ -173,37 +173,6 @@ function Index() {
         </div>
       </section>
 
-      {/* Skills */}
-      <section className="py-24 md:py-32 border-t border-border/60">
-        <div className="mx-auto max-w-6xl px-5">
-          <Reveal>
-            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-              What I do
-            </div>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight max-w-2xl text-balance">
-              The craft behind the metric.
-            </h2>
-          </Reveal>
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {skills.map((s, i) => (
-              <motion.div
-                key={s.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
-                className="p-7 rounded-2xl bg-card border border-border/60 h-full"
-              >
-                <div className="size-9 rounded-full bg-accent/15 text-accent-foreground flex items-center justify-center text-sm font-semibold mb-5">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <div className="text-lg font-medium">{s.title}</div>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.body}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <SiteFooter />
     </div>
