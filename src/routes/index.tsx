@@ -65,22 +65,6 @@ function Index() {
               Here's some of my work.
             </p>
           </Reveal>
-          <Reveal delay={0.25}>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3 font-medium hover:opacity-90 transition-opacity"
-              >
-                See work <span aria-hidden>↓</span>
-              </a>
-              <a
-                href="#about"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-medium hover:bg-secondary transition-colors"
-              >
-                About me
-              </a>
-            </div>
-          </Reveal>
         </div>
       </section>
 
