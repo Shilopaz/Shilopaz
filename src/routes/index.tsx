@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
-import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { caseStudies } from "@/data/case-studies";
 
 export const Route = createFileRoute("/")({
