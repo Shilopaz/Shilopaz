@@ -287,28 +287,25 @@ function CaseStudyPage() {
           <div className="space-y-6 md:space-y-10">
             {study.solution.steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.08}>
-                <div
-                  className={`grid md:grid-cols-2 gap-6 md:gap-10 items-center ${
-                    i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
-                  }`}
-                >
+                <div className="max-w-3xl">
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-3">
+                    Step {String(i + 1).padStart(2, "0")}
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-medium tracking-tight">
+                    {step.title}
+                  </h3>
+                  <p className="mt-4 text-foreground/80 leading-relaxed">{step.body}</p>
+                </div>
+                <div className="mt-8">
                   {step.media === "video" ? (
-                    <VideoPlaceholder aspect="aspect-[16/10]" />
+                    <VideoPlaceholder aspect="aspect-[16/9]" />
                   ) : (
                     <MockupFrame
                       gradient={study.cover.gradient}
                       emoji={["📐", "🧩", "⚡", "🎯"][i % 4]}
+                      aspect="aspect-[16/9]"
                     />
                   )}
-                  <div className="px-1">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground mb-3">
-                      Step {String(i + 1).padStart(2, "0")}
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-medium tracking-tight">
-                      {step.title}
-                    </h3>
-                    <p className="mt-4 text-foreground/80 leading-relaxed">{step.body}</p>
-                  </div>
                 </div>
               </Reveal>
             ))}
