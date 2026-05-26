@@ -56,7 +56,7 @@ function Index() {
         <div className="absolute inset-0 hero-glow pointer-events-none" />
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <h1 className="text-5xl sm:text-6xl md:text-8xl font-semibold tracking-[-0.04em] leading-[0.92] text-balance max-w-5xl">
+            <h1 className="text-6xl sm:text-7xl md:text-9xl font-semibold tracking-[-0.04em] leading-[0.92] text-balance max-w-6xl">
               Hi, I'm Shilo Paz — Product Designer
             </h1>
           </Reveal>
