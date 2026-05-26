@@ -28,6 +28,8 @@ export type CaseStudy = {
   resultsCadence?: string;
   heroMedia?: { kind: "video"; src?: string };
   hideResults?: boolean;
+  layout?: "gallery";
+  gallery?: { count: number };
 };
 
 export const caseStudies: CaseStudy[] = [
