@@ -38,7 +38,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setContactOpen(true)}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-1.5 font-medium hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-foreground text-background px-3 sm:px-4 py-1.5 font-medium hover:opacity-90 transition-opacity text-xs sm:text-sm"
           >
             Contact
             <span aria-hidden>↗</span>
