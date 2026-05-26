@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
 import { ImagePlaceholder } from "@/components/case-study/ImagePlaceholder";
+import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { getCaseStudy, getNextCaseStudy, type CaseStudy } from "@/data/case-studies";
 
 export const Route = createFileRoute("/case-study/$id")({
@@ -42,6 +43,18 @@ function CaseStudyPage() {
   const solutionIndex = hasProcess ? 3 : 2;
   const resultsIndex = hasProcess ? 4 : 3;
   const showSolution = !hasProcess; // Maytronics replaces Solution with Process
+
+  // Parse a metric string like "75 min", "460K", "over 1M", "$1.2M", "+30%"
+  // into prefix / number / suffix so we can animate the numeric part.
+  const parseMetric = (raw: string) => {
+    const match = raw.match(/^(.*?)(-?\d+(?:[.,]\d+)?)(.*)$/);
+    if (!match) return { prefix: raw, value: null as number | null, suffix: "", decimals: 0 };
+    const [, prefix, numStr, suffix] = match;
+    const normalized = numStr.replace(/,/g, "");
+    const value = parseFloat(normalized);
+    const decimals = normalized.includes(".") ? normalized.split(".")[1].length : 0;
+    return { prefix, value, suffix, decimals };
+  };
 
   return (
     <div className="relative min-h-screen">
@@ -278,18 +291,31 @@ function CaseStudyPage() {
           </Reveal>
 
           <div className="mt-16 md:mt-24 grid grid-cols-3 gap-3 sm:gap-5">
-            {study.results.metrics.map((m, i) => (
+            {study.results.metrics.map((m, i) => {
+              const parsed = parseMetric(String(m.value));
+              return (
               <Reveal key={m.label} delay={i * 0.08}>
                 <div className="p-4 sm:p-8 md:p-10 rounded-xl sm:rounded-2xl bg-card border border-border/60 h-full">
                   <div className="text-2xl sm:text-4xl md:text-6xl font-semibold tracking-tight text-accent-gradient tabular-nums break-words">
-                    {m.value}
+                    {parsed.value === null ? (
+                      m.value
+                    ) : (
+                      <AnimatedNumber
+                        value={parsed.value}
+                        prefix={parsed.prefix}
+                        suffix={parsed.suffix}
+                        decimals={parsed.decimals}
+                        duration={1.2}
+                      />
+                    )}
                   </div>
                   <div className="mt-2 sm:mt-4 text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-muted-foreground">
                     {m.label}
                   </div>
                 </div>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
 
           <Reveal delay={0.3}>
