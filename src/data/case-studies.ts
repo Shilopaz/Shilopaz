@@ -152,8 +152,8 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     results: {
-      headline: "A platform, not an app.",
-      body: "The unified app shipped across Maytronics product lines, became the default companion for every new SKU, and opened a direct sales channel for accessories and add-ons.",
+      headline: "One app to control Maytronics products",
+      body: "A unified application designed for both new and existing users to manage and maintain their pool cleaning devices in one simple experience, supporting daily operation and maintenance with ease.",
       metrics: [
         { label: "Use per week", value: "75 min" },
         { label: "Downloads", value: "460K" },
