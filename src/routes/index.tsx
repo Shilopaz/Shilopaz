@@ -47,12 +47,6 @@ const experience = [
   },
 ];
 
-const skills = [
-  { title: "UX Design", body: "Wireframes, journeys, IA — turning ambiguity into shippable structure." },
-  { title: "Visual Design", body: "Crafted interfaces that hold up across product, marketing and brand." },
-  { title: "Prototyping", body: "High-fidelity Figma prototypes that de-risk decisions before code." },
-  { title: "User Research", body: "Interviews, usability testing, Hotjar, Mixpanel, A/B experimentation." },
-];
 
 function Index() {
   return (
