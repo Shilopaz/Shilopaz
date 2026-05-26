@@ -199,6 +199,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Final design",
         body: "Establishing a cohesive user experience across all Maytronics products to streamline interaction and align with strategic business objectives.",
+        media: "carousel",
         images: [
           maytronicsFinal1,
           maytronicsFinal2,
