@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
+import { ImagePlaceholder } from "@/components/case-study/ImagePlaceholder";
 import { getCaseStudy, getNextCaseStudy, type CaseStudy } from "@/data/case-studies";
 
 export const Route = createFileRoute("/case-study/$id")({
@@ -34,6 +35,13 @@ export const Route = createFileRoute("/case-study/$id")({
 function CaseStudyPage() {
   const { study } = Route.useLoaderData() as { study: CaseStudy };
   const next = getNextCaseStudy(study.id);
+
+  const hasProcess = !!study.process?.length;
+  // Section numbering: Problem is always 01. Process (if present) is 02.
+  // Solution becomes 03 when process exists, else 02. Results follows.
+  const solutionIndex = hasProcess ? 3 : 2;
+  const resultsIndex = hasProcess ? 4 : 3;
+  const showSolution = !hasProcess; // Maytronics replaces Solution with Process
 
   return (
     <div className="relative min-h-screen">
@@ -154,12 +162,65 @@ function CaseStudyPage() {
       </section>
 
       {/* Solution */}
+      {hasProcess && (
       <section className="py-24 md:py-28 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <div className="mb-16">
               <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                02 · Solution
+                02 · Process
+              </div>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance max-w-3xl">
+                From sketches to a shipped product.
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="space-y-16 md:space-y-24">
+            {study.process!.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.05}>
+                <div className="max-w-3xl">
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-3">
+                    Step {String(i + 1).padStart(2, "0")}
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-medium tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-foreground/80 leading-relaxed">{item.body}</p>
+                </div>
+                <div className="mt-8">
+                  {item.media === "carousel" ? (
+                    <div className="-mx-5 px-5 overflow-x-auto">
+                      <div className="flex gap-4 md:gap-6 snap-x snap-mandatory">
+                        {[0, 1, 2].map((k) => (
+                          <div
+                            key={k}
+                            className="snap-start shrink-0 w-[80%] sm:w-[55%] md:w-[40%]"
+                          >
+                            <ImagePlaceholder width={800} height={1000} ratio="4:5" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <ImagePlaceholder width={1600} height={900} ratio="16:9" />
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
+      {/* Solution */}
+      {showSolution && (
+      <section className="py-24 md:py-28 border-t border-border/60">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <div className="mb-16">
+              <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
+                {String(solutionIndex).padStart(2, "0")} · Solution
               </div>
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance max-w-3xl">
                 {study.solution.headline}
@@ -197,13 +258,14 @@ function CaseStudyPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Results */}
       <section className="py-24 md:py-32 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-              03 · Results
+              {String(resultsIndex).padStart(2, "0")} · Results
             </div>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance max-w-3xl">
               {study.results.headline}
@@ -232,7 +294,7 @@ function CaseStudyPage() {
 
           <Reveal delay={0.3}>
             <p className="mt-6 text-xs text-muted-foreground tracking-wide">
-              Results per month
+              {study.resultsCadence ?? "Results per month"}
             </p>
           </Reveal>
         </div>
