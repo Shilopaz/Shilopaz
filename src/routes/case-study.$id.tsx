@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
 import { ImagePlaceholder } from "@/components/case-study/ImagePlaceholder";
+import { VideoPlaceholder } from "@/components/case-study/VideoPlaceholder";
 import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { getCaseStudy, getNextCaseStudy, type CaseStudy } from "@/data/case-studies";
 
@@ -90,12 +91,20 @@ function CaseStudyPage() {
 
           <Reveal delay={0.35} className="mt-6 flex-1 min-h-0 pb-8">
             <div className="h-full">
-              <MockupFrame
-                gradient={study.cover.gradient}
-                emoji={study.cover.emoji}
-                aspect="h-full"
-                label={`${study.client} · ${study.year}`}
-              />
+              {study.heroMedia?.kind === "video" ? (
+                <VideoPlaceholder
+                  aspect="h-full"
+                  src={study.heroMedia.src}
+                  label="Hero video — plays once"
+                />
+              ) : (
+                <MockupFrame
+                  gradient={study.cover.gradient}
+                  emoji={study.cover.emoji}
+                  aspect="h-full"
+                  label={`${study.client} · ${study.year}`}
+                />
+              )}
             </div>
           </Reveal>
         </div>
@@ -252,10 +261,14 @@ function CaseStudyPage() {
                     i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
                   }`}
                 >
-                  <MockupFrame
-                    gradient={study.cover.gradient}
-                    emoji={["📐", "🧩", "⚡", "🎯"][i % 4]}
-                  />
+                  {step.media === "video" ? (
+                    <VideoPlaceholder aspect="aspect-[16/10]" />
+                  ) : (
+                    <MockupFrame
+                      gradient={study.cover.gradient}
+                      emoji={["📐", "🧩", "⚡", "🎯"][i % 4]}
+                    />
+                  )}
                   <div className="px-1">
                     <div className="text-xs uppercase tracking-widest text-muted-foreground mb-3">
                       Step {String(i + 1).padStart(2, "0")}
@@ -274,6 +287,7 @@ function CaseStudyPage() {
       )}
 
       {/* Results */}
+      {!study.hideResults && (
       <section className="py-24 md:py-32 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
@@ -325,6 +339,7 @@ function CaseStudyPage() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* Next */}
       <section className="py-24 md:py-32 border-t border-border/60">

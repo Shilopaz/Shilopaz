@@ -1,56 +1,35 @@
-## Maytronics case study
+## Verlio case study update
 
-### 1. Data shape (`src/data/case-studies.ts`)
+### Content (`src/data/case-studies.ts`)
+Update the `verlio` entry:
+- Add `overview` with the new About / Project / Goal copy.
+- Replace `problem` headline + body + 3 pains with the new copy.
+- Replace `solution` with new headline + body and only **2 steps**: "Signup" and "Personal feel" (with the new bodies).
+- Remove `results` content from rendering by adding a flag (see below). Keep the field populated but the page will skip it.
 
-Extend `CaseStudy` with two optional fields (only Maytronics uses them — other 4 untouched):
+Add two optional fields to the `CaseStudy` type (Verlio-only, others unchanged):
+- `heroMedia?: { kind: "video"; src?: string }` — marks hero as a once-play video slot.
+- `hideResults?: boolean` — hides the Results section.
+- Extend `solution.steps[]` with optional `media?: "video" | "image"` so each step can render a video slot.
 
-```ts
-process?: {
-  title: string;
-  body: string;
-  media: "carousel" | "image";
-}[];
-resultsCadence?: string; // e.g. "Results per year"
-```
+For Verlio set: `heroMedia: { kind: "video" }`, `hideResults: true`, both steps `media: "video"`.
 
-Update the Maytronics entry with the real copy:
+### Rendering (`src/routes/case-study.$id.tsx`)
 
-- **subtitle / overview.about** → "Maytronics is the world's leading robotic pool cleaner company. They design and manufacture advanced, automated technologies that handle pool maintenance, safety, and water care for millions of homes and commercial pools worldwide."
-- **overview.project** → "I designed a new app from the ground up, using insights from the existing product, user interviews, and usability testing to guide key decisions and validate the experience."
-- **overview.goal** → "Create a single app to control all Maytronics products, expand the user base, and introduce direct in-app sales of accessories and add-ons."
-- **problem.headline** → "Multiple product lines"
-- **problem.body** → "A wide range of products and variations needed to be unified into a single, consistent app experience with a cohesive look and feel."
-- **problem.pains** →
-  - "Over 150 different cleaners, each with unique configurations"
-  - "The previous app had low usability and limited adoption"
-  - "Maytronics had no direct-to-consumer sales channel"
-- **process** (new) →
-  1. `Wireframe` · "Defining the screens that fit with user needs, business goals and considered with the development team. Making sketches and presenting them to the teams until the best sketch fits." · carousel
-  2. `Design language` · "We decided to go with an illustration language that feels updated and technological." · carousel
-  3. `Design system` · "Deciding all the styles of the app, creating variables of colors, spacing, radii and font sizes. Designing components to make the app consistent and easy for every designer to work on." · image
-  4. `Final design` · "Establishing a cohesive user experience across all Maytronics products to streamline interaction and align with strategic business objectives." · carousel
-- **results.metrics** →
-  - `Use per week` → "75 min"
-  - `Downloads` → "460K"
-  - `Revenue` → "over 1M"
-- **resultsCadence** → "Results per year"
+1. **Hero**: when `study.heroMedia?.kind === "video"`, render a styled video placeholder card (same frame/aspect as current `MockupFrame`) instead of `MockupFrame`. Placeholder shows a play icon + "Video · plays once" label, dashed border, matching gradient background. Wire it so swapping in a real `<video src autoPlay muted playsInline />` (no `loop`) later is a one-line change.
+2. **Results section**: wrap the entire Results `<section>` in `{!study.hideResults && (...)}`. Keep the "Next project" section as-is.
+3. **Section numbering**: recompute so Problem = 01, Solution = 02 when `hideResults` is true (Results was 03 — no renumber needed there since it's hidden, but make sure Solution index logic still works for Verlio which has no `process`).
+4. **Solution steps with video**: in the step loop, when `step.media === "video"` render a video placeholder card in the same slot currently occupied by `MockupFrame`. Otherwise keep the existing `MockupFrame`. Same alternating left/right layout, same aspect.
 
-Note: results.headline/body were left blank in your brief. I'll keep the current short placeholders so the section renders, and you can hand me the final copy next. (Or tell me to leave both blank and hide them — say the word.)
+### Placeholder component
+Reuse `ImagePlaceholder` styling but add a small inline `VideoPlaceholder` (in the route file or `src/components/case-study/VideoPlaceholder.tsx`) — dashed border, play-icon, "Video — plays once" caption, accepts the same aspect as `MockupFrame` so layout is preserved.
 
-The existing `solution` block stays in the data file (no breaking change for other studies), but for Maytronics the route will render `process` instead of `solution` when present.
+### Out of scope
+- No real video files uploaded yet (placeholders only — user will provide later).
+- No changes to other case studies.
+- No changes to "Next project" block.
 
-### 2. Route rendering (`src/routes/case-study.$id.tsx`)
-
-- Add a new **Process** section between Problem and Solution, rendered only when `study.process` exists. Section header style matches the others (`02 · Process`); renumber Solution → `03` and Results → `04` for Maytronics only (computed indices, not hardcoded).
-- Each process item:
-  - Eyebrow `Step 0X`
-  - Bold title (same scale as Solution steps)
-  - Body paragraph
-  - Media slot below — `carousel` renders a horizontally-scrollable row of 3 `ImagePlaceholder` cards; `image` renders a single full-width `ImagePlaceholder`. Real images can be wired in a follow-up.
-- When `process` is present, hide the Solution section (Maytronics doesn't use it per your brief).
-- The "Results per month" caption under the metrics grid becomes `study.resultsCadence ?? "Results per month"`, so Maytronics shows "Results per year".
-
-### 3. Out of scope
-
-- No new images uploaded — process media uses existing `ImagePlaceholder` cards. Send images whenever and I'll slot them in.
-- Other 4 case studies untouched.
+### Files touched
+- `src/data/case-studies.ts` — type + Verlio data.
+- `src/routes/case-study.$id.tsx` — hero video slot, hide Results, step video slot.
+- `src/components/case-study/VideoPlaceholder.tsx` — new (small).
