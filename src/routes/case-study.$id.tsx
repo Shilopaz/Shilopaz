@@ -201,23 +201,19 @@ function CaseStudyPage() {
       {/* Results */}
       <section className="py-24 md:py-32 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="grid md:grid-cols-[1fr_1.6fr] gap-12 md:gap-20">
-            <Reveal>
-              <div className="sticky top-32">
-                <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                  03 · Results
-                </div>
-                <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance">
-                  {study.results.headline}
-                </h2>
-              </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-lg text-foreground/85 leading-relaxed">
-                {study.results.body}
-              </p>
-            </Reveal>
-          </div>
+          <Reveal>
+            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
+              03 · Results
+            </div>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-balance max-w-3xl">
+              {study.results.headline}
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-6 text-lg text-foreground/85 leading-relaxed max-w-3xl">
+              {study.results.body}
+            </p>
+          </Reveal>
 
           <div className="mt-16 md:mt-24 grid sm:grid-cols-3 gap-5">
             {study.results.metrics.map((m, i) => (
