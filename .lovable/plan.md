@@ -1,27 +1,20 @@
-## Case study card refinements
+## Update case study card content on homepage
 
-### Changes to each card container (homepage work grid)
+Replace the hardcoded placeholder text in the case study grid cards with the real headlines and subtitles provided for each client.
 
-1. **Subtle white stroke**: replace `border-border/60` with `border-white/10` (soft, low-opacity white outline that reads on the dark gradient).
+### Scope
+- `src/data/case-studies.ts` — update `title` and `subtitle` fields for all 5 case studies
+- `src/routes/index.tsx` — replace hardcoded "Title" and "Lorem ipsum..." with references to the actual data (`c.title` and `c.subtitle`)
 
-2. **Equal logo sizing**: normalize all logos to roughly the GlassesUSA visual size. Use a fixed height instead of `max-h` so SVGs of different native dimensions all render at the same optical scale:
-   - `h-10 md:h-12` with `w-auto`, `max-w-[55%]`, `object-contain`
-   - GlassesUSA already sits around this height in the current layout, so other logos shrink to match.
+### Content mapping
+| Client | New title | New subtitle |
+|--------|-----------|------------|
+| GlassesUSA | 1-Click Checkout for Returning Users | A streamlined feature that lets returning customers instantly buy new frames using their saved lens history, bypassing the lens selection flow, cart, and the regular checkout process. |
+| Maytronics | Designing a new app for pool cleaning robots | An app that connects and controls multiple pool cleaning robots, enhancing the brand experience while enabling seamless purchasing of spare parts and official accessories through an integrated commerce layer. |
+| Verlio | AI Agent-Powered Spanish Learning Web App | Web application powered by intelligent agents that deliver a natural, deeply personalized conversational experience tailored to each student's fluency. |
+| Lesublet | Sublet platform startup | A web platform for searching and listing sublets, built to support a rapidly growing user base. |
+| Lesublet Marketing | Lesublet marketing and social media | Creating a unified design language for use across the web app, marketing campaigns, and social media platforms. |
 
-3. **Move title + body inside the container, under the logo**:
-   - Container becomes a vertical flex layout: logo block (centered, takes most of the space) + text block pinned to the bottom with padding.
-   - Remove the title/description block that currently sits below the container.
-   - Aspect ratio relaxed to accommodate the text — switch from `aspect-[4/3]` to `aspect-[4/3.4]` (slightly taller) or use `min-h` with auto height. Simpler: keep the rounded box but drop the fixed aspect ratio and use `p-8` + an internal min height so all cards match.
-
-4. **Placeholder copy** for every card:
-   - Header: `"Title"`
-   - Body: `"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."`
-   - Applied uniformly to all 5 cards (GlassesUSA, Maytronics, Verlio, Lesublet, Lesublet Marketing) for now.
-
-### Technical notes
-- Edits scoped to `src/routes/index.tsx` only — the placeholder text is hard-coded in the card markup, so `src/data/case-studies.ts` doesn't need to change.
-- The hover arrow (`↗`) stays in the top-right of the container.
-- Text styling inside the card: header `text-lg md:text-xl font-medium`, body `text-sm md:text-base text-muted-foreground leading-relaxed`.
-
-### Out of scope
-- No changes to the case study detail page, hero, header, footer, or the case-studies data file.
+### Notes
+- Updating the data file means case study detail pages also get the new copy automatically.
+- The card layout stays the same (logo centered, text pinned to bottom).

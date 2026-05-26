@@ -105,10 +105,10 @@ function Index() {
                     </div>
                     <div className="absolute inset-x-0 bottom-0 px-8 pb-8 pt-4">
                       <h3 className="text-lg md:text-xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors">
-                        Title
+                        {c.title}
                       </h3>
                       <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                        {c.subtitle}
                       </p>
                     </div>
                   </div>
