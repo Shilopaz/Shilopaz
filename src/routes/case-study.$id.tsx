@@ -3,7 +3,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { MockupFrame } from "@/components/MockupFrame";
-import { MetricCard } from "@/components/AnimatedNumber";
 import { getCaseStudy, getNextCaseStudy, type CaseStudy } from "@/data/case-studies";
 
 export const Route = createFileRoute("/case-study/$id")({
