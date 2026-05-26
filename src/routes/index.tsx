@@ -89,14 +89,14 @@ function Index() {
                   params={{ id: c.id }}
                   className="group block"
                 >
-                  <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-[#0b0b10] aspect-[4/3.4] flex flex-col">
+                  <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-[#0b0b10] aspect-[4/2.8] flex flex-col">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.08),transparent_60%)]" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_90%,rgba(0,0,0,0.55),transparent_55%)]" />
                     <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-black/40" />
                     <div className="absolute top-4 right-4 size-9 rounded-full glass flex items-center justify-center text-sm group-hover:scale-110 transition-transform z-10">
                       ↗
                     </div>
-                    <div className="relative flex-1 flex items-center justify-center px-8 pt-10">
+                    <div className="relative flex-1 flex items-center justify-center px-8">
                       <img
                         src={c.logo}
                         alt={`${c.client} logo`}
