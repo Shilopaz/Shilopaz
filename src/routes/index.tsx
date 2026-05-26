@@ -89,28 +89,28 @@ function Index() {
                   params={{ id: c.id }}
                   className="group block"
                 >
-                  <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-border/60 bg-[#0b0b10]">
+                  <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-[#0b0b10] aspect-[4/3.4] flex flex-col">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.08),transparent_60%)]" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_90%,rgba(0,0,0,0.55),transparent_55%)]" />
                     <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-black/40" />
                     <div className="absolute top-4 right-4 size-9 rounded-full glass flex items-center justify-center text-sm group-hover:scale-110 transition-transform z-10">
                       ↗
                     </div>
-                    <div className="absolute inset-0 flex items-center justify-center p-10">
+                    <div className="relative flex-1 flex items-center justify-center px-8 pt-10">
                       <img
                         src={c.logo}
                         alt={`${c.client} logo`}
-                        className="max-w-[60%] max-h-16 md:max-h-20 w-auto h-auto object-contain opacity-95 transition-transform duration-500 group-hover:scale-[1.04]"
+                        className="h-10 md:h-12 w-auto max-w-[55%] object-contain opacity-95 transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </div>
-                  </div>
-                  <div className="mt-5">
-                    <h3 className="text-xl md:text-2xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors">
-                      {c.client} — {c.title}
-                    </h3>
-                    <p className="mt-3 text-base md:text-lg text-muted-foreground leading-relaxed">
-                      {c.description}
-                    </p>
+                    <div className="relative px-8 pb-8 pt-4">
+                      <h3 className="text-lg md:text-xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors">
+                        Title
+                      </h3>
+                      <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                      </p>
+                    </div>
                   </div>
                 </Link>
               </Reveal>
