@@ -96,14 +96,14 @@ function Index() {
                     <div className="absolute top-4 right-4 size-9 rounded-full glass flex items-center justify-center text-sm group-hover:scale-110 transition-transform z-10">
                       ↗
                     </div>
-                    <div className="relative flex-1 flex items-center justify-center px-8 min-h-[200px] md:min-h-[240px]">
+                    <div className="relative flex-1 flex items-center justify-center px-8 min-h-[240px] md:min-h-[280px]">
                       <img
                         src={c.logo}
                         alt={`${c.client} logo`}
                         className="h-10 md:h-12 w-auto max-w-[55%] object-contain opacity-95 transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </div>
-                    <div className="relative px-8 pb-8 pt-2">
+                    <div className="relative px-8 pb-8 pt-6 border-t border-white/20">
                       <h3 className="text-lg md:text-xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors line-clamp-1">
                         {c.title}
                       </h3>
