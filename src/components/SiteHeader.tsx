@@ -103,3 +103,8 @@ export function SiteHeader() {
             </DrawerContent>
           </Drawer>
         </nav>
+      </div>
+      <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
+    </header>
+  );
+}
