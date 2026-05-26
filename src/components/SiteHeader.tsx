@@ -8,10 +8,13 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
+import { ContactModal } from "@/components/ContactModal";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const isMobile = useIsMobile();
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
@@ -53,7 +56,8 @@ export function SiteHeader() {
         </nav>
       </div>
 
-      <Drawer open={contactOpen} onOpenChange={setContactOpen}>
+      {isMobile ? (
+        <Drawer open={contactOpen} onOpenChange={setContactOpen}>
         <DrawerContent className="bg-background border-border">
           <DrawerHeader className="flex items-center justify-between">
             <DrawerTitle className="text-left text-foreground">Get in touch</DrawerTitle>
@@ -94,6 +98,9 @@ export function SiteHeader() {
           </div>
         </DrawerContent>
       </Drawer>
+      ) : (
+        <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
+      )}
     </header>
   );
 }
