@@ -1,23 +1,28 @@
 ## Goal
-Use the uploaded image as the cover for the GlassesUSA case study (hero + any other MockupFrame usages on the detail page). Keep emoji fallback for the other 4 case studies.
+Restructure the Solution steps on case study pages so each step is a single stacked column: text on top (left-aligned), image below at 16:9 (1600×900) on all viewports.
 
 ## Changes
 
-### `src/assets/case-studies/glassesusa-hero.png` (new)
-- Copy uploaded `GlassesUSA-_Hero.png` here.
+### `src/routes/case-study.$id.tsx` — Solution section (`showSolution` block)
+Replace the current `grid md:grid-cols-2 ... items-center` (with alternating reverse order) with a stacked block per step:
 
-### `src/data/case-studies.ts`
-- Extend `cover` type: `{ gradient: string; emoji: string; image?: string }`.
-- Import the new asset and add `image: glassesUsaHero` to the `glassesusa` entry's `cover`.
+```
+<div class="max-w-3xl">           ← text block, left-aligned
+  Step 0X
+  <h3> step.title </h3>
+  <p>  step.body  </p>
+</div>
+<div class="mt-8">                ← media block, 16:9 on all viewports
+  MockupFrame / VideoPlaceholder  (aspect="aspect-[16/9]")
+</div>
+```
 
-### `src/components/MockupFrame.tsx`
-- Add optional `image?: string` prop.
-- When `image` is provided: render `<img src={image} class="absolute inset-0 w-full h-full object-cover" alt="" />` over the gradient instead of the centered emoji. Keep gradient as background and `label` overlay behavior.
+Details:
+- Remove the `i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""` alternating logic — every step uses text → image order.
+- Pass `aspect="aspect-[16/9]"` to `MockupFrame` and `VideoPlaceholder`.
+- Keep the existing gradient + emoji rotation and the `Reveal` wrapper.
+- Text stays in `max-w-3xl`; image stretches `w-full` to the section's container.
 
-### `src/routes/case-study.$id.tsx`
-- Pass `image={study.cover.image}` to all three `MockupFrame` usages (hero ~L102, solution section, next-project card) so the image shows wherever the cover renders.
-
-## Out of scope
-- Other case studies (still emoji).
-- Home page cards (already logo-only, no change).
-- No copy/metric changes.
+### Out of scope
+- Process section, Hero, Gallery, Problem, Results, Next — unchanged.
+- No data or component edits (`MockupFrame` / `VideoPlaceholder` already accept `aspect`).
