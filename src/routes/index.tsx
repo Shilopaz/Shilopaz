@@ -56,13 +56,13 @@ function Index() {
         <div className="absolute inset-0 hero-glow pointer-events-none" />
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <h1 className="text-6xl sm:text-7xl md:text-9xl font-semibold tracking-[-0.04em] leading-[0.92] text-balance max-w-6xl">
-              Hi, I'm Shilo Paz — Product Designer
+            <h1 className="text-6xl sm:text-8xl md:text-[10rem] lg:text-[12rem] font-bold tracking-[-0.055em] leading-[0.88] text-balance">
+              I'm Shilo Paz
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mt-8 max-w-2xl text-xl md:text-2xl text-muted-foreground leading-relaxed">
-              Here's some of my work.
+            <p className="mt-6 md:mt-8 max-w-3xl text-2xl sm:text-3xl md:text-4xl tracking-[-0.02em] text-muted-foreground leading-snug">
+              I'm a product designer — here's some of my work.
             </p>
           </Reveal>
         </div>
