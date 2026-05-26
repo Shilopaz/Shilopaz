@@ -102,6 +102,7 @@ function CaseStudyPage() {
                 <MockupFrame
                   gradient={study.cover.gradient}
                   emoji={study.cover.emoji}
+                  image={study.cover.image}
                   aspect="h-full"
                   label={`${study.client} · ${study.year}`}
                 />
@@ -389,6 +390,7 @@ function CaseStudyPage() {
               <MockupFrame
                 gradient={next.cover.gradient}
                 emoji={next.cover.emoji}
+                image={next.cover.image}
                 aspect="aspect-[21/9]"
               >
                 <div className="absolute top-5 right-5 size-10 rounded-full glass flex items-center justify-center group-hover:scale-110 transition-transform">
