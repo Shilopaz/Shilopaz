@@ -155,6 +155,7 @@ function CaseStudyPage() {
       </section>
 
       {/* Problem */}
+      {!isGallery && (
       <section className="py-24 md:py-28 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
@@ -183,9 +184,10 @@ function CaseStudyPage() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* Solution */}
-      {hasProcess && (
+      {hasProcess && !isGallery && (
       <section className="py-24 md:py-28 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
