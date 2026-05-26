@@ -72,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
       headline: "Simple design that drives better results",
       body: "These features help users make decisions faster, reduce cart abandonment, and increase average order value by allowing them to retain previously selected coatings and add-ons from past purchases.",
       metrics: [
-        { label: "CR", value: "+5.6%" },
+        { label: "Conversion Rate", value: "+5.6%" },
         { label: "AUV", value: "+15.3%" },
         { label: "Revenue", value: "+$215K" },
       ],
