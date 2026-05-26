@@ -1,3 +1,8 @@
+import glassesUsaLogo from "@/assets/logos/glasses-usa.svg";
+import maytronicsLogo from "@/assets/logos/maytronics.svg";
+import verlioLogo from "@/assets/logos/verlio.svg";
+import lesubletLogo from "@/assets/logos/lesublet.svg";
+
 export type CaseStudy = {
   id: string;
   client: string;
@@ -9,6 +14,8 @@ export type CaseStudy = {
   platform: string;
   impact: string;
   cover: { gradient: string; emoji: string };
+  logo: string;
+  description: string;
   metrics: { value: number; suffix?: string; prefix?: string; label: string; sublabel?: string }[];
   problem: { headline: string; body: string; pains: string[] };
   solution: { headline: string; body: string; steps: { title: string; body: string }[] };
@@ -27,6 +34,9 @@ export const caseStudies: CaseStudy[] = [
     platform: "Web (Desktop & Mobile)",
     impact: "Homepage CVR +24%, AOV +11%, repeat purchases +18% within two quarters.",
     cover: { gradient: "from-amber-400/30 via-rose-500/20 to-indigo-600/30", emoji: "🕶️" },
+    logo: glassesUsaLogo,
+    description:
+      "Leading homepage and retention redesigns — data-driven A/B tests that lifted conversion and AOV quarter over quarter.",
     metrics: [
       { value: 24, suffix: "%", prefix: "+", label: "Homepage conversion", sublabel: "vs. legacy baseline" },
       { value: 11, suffix: "%", prefix: "+", label: "Average order value", sublabel: "personalized merchandising" },
@@ -71,6 +81,9 @@ export const caseStudies: CaseStudy[] = [
     platform: "iOS, Android",
     impact: "App-store rating 2.9 → 4.6, support tickets down 41%, 220K connected devices in year one.",
     cover: { gradient: "from-cyan-400/30 via-blue-500/20 to-indigo-700/30", emoji: "🌊" },
+    logo: maytronicsLogo,
+    description:
+      "Unified seven companion apps into one connected experience for robotic pool cleaners — shipped across 12 markets.",
     metrics: [
       { value: 4.6, suffix: "★", label: "App Store rating", sublabel: "up from 2.9" },
       { value: 41, suffix: "%", prefix: "-", label: "Support tickets", sublabel: "first 6 months" },
@@ -115,6 +128,9 @@ export const caseStudies: CaseStudy[] = [
     platform: "Web, iOS, Android",
     impact: "MAU +112%, host activation +63%, time-to-first-booking cut from 9 to 3 days.",
     cover: { gradient: "from-emerald-400/30 via-teal-500/20 to-sky-600/30", emoji: "🏠" },
+    logo: lesubletLogo,
+    description:
+      "End-to-end product design for a peer-to-peer sublet marketplace — doubled MAU and cut time-to-first-booking from 9 to 3 days.",
     metrics: [
       { value: 112, suffix: "%", prefix: "+", label: "Monthly active users", sublabel: "in 12 months" },
       { value: 63, suffix: "%", prefix: "+", label: "Host activation", sublabel: "after redesigned onboarding" },
@@ -159,6 +175,9 @@ export const caseStudies: CaseStudy[] = [
     platform: "Web, Instagram, Email",
     impact: "Organic reach 5×, email CTR +38%, brand recall doubled in user surveys.",
     cover: { gradient: "from-fuchsia-500/30 via-orange-400/20 to-amber-300/30", emoji: "✨" },
+    logo: lesubletLogo,
+    description:
+      "Modular brand and content system that 5×'d organic reach and dropped campaign turnaround from 3 days to 4 hours.",
     metrics: [
       { value: 5, suffix: "×", label: "Organic reach", sublabel: "across social channels" },
       { value: 38, suffix: "%", prefix: "+", label: "Email CTR", sublabel: "vs. previous templates" },
