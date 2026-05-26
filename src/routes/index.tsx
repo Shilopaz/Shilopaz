@@ -28,7 +28,7 @@ const experience = [
     company: "GlassesUSA",
     role: "Product Designer",
     period: "2024 — Now",
-    body: "Leading homepage and retention redesigns, reorder flows, and personalized merchandising. Running data-driven A/B tests that translate insights into UI iterations weekly.",
+    body: "Leading user retention, reorder flows, and personalized merchandising. Running data-driven A/B tests and translating insights into UI improvements.",
   },
   {
     company: "Maytronics",
@@ -128,11 +128,10 @@ function Index() {
                 About
               </div>
               <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-balance">
-                Eight years designing for growth.
+                Five years designing for growth.
               </h2>
               <p className="mt-6 text-muted-foreground">
-                I partner with product, engineering and marketing to ship experiences
-                that ship a number — not a Dribbble shot.
+                Collaborating with product managers, developers, and marketing teams to deliver high-performing products that drive measurable results.
               </p>
             </div>
           </Reveal>
