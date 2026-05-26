@@ -33,7 +33,7 @@ export const Route = createFileRoute("/case-study/$id")({
 });
 
 function CaseStudyPage() {
-  const { study } = Route.useLoaderData();
+  const { study } = Route.useLoaderData() as { study: CaseStudy };
   const next = getNextCaseStudy(study.id);
 
   return (
