@@ -18,6 +18,16 @@ import lesubletMarketing9 from "@/assets/case-studies/lesublet-marketing-9.png";
 import lesubletMarketing10 from "@/assets/case-studies/lesublet-marketing-10.png";
 import lesubletMarketing11 from "@/assets/case-studies/lesublet-marketing-11.png";
 import lesubletMarketing12 from "@/assets/case-studies/lesublet-marketing-12.png";
+import lesubletWireframe from "@/assets/case-studies/lesublet-wireframe.png";
+import lesubletDesignLanguage1 from "@/assets/case-studies/lesublet-design-language-1.png";
+import lesubletDesignLanguage2 from "@/assets/case-studies/lesublet-design-language-2.png";
+import lesubletDesignLanguage3 from "@/assets/case-studies/lesublet-design-language-3.png";
+import lesubletFinalDesign1 from "@/assets/case-studies/lesublet-final-design-1.png";
+import lesubletFinalDesign2 from "@/assets/case-studies/lesublet-final-design-2.png";
+import lesubletFinalDesign3 from "@/assets/case-studies/lesublet-final-design-3.png";
+import lesubletFinalDesign4 from "@/assets/case-studies/lesublet-final-design-4.png";
+import lesubletFinalDesign5 from "@/assets/case-studies/lesublet-final-design-5.png";
+import lesubletFinalDesign6 from "@/assets/case-studies/lesublet-final-design-6.png";
 
 export type CaseStudy = {
   id: string;
@@ -40,7 +50,13 @@ export type CaseStudy = {
   };
   results: { headline: string; body: string; metrics: { label: string; value: string }[] };
   overview?: { about: string; project: string; goal: string };
-  process?: { title: string; body: string; media: "carousel" | "image" }[];
+  process?: {
+    title: string;
+    body: string;
+    media: "carousel" | "image";
+    image?: string;
+    images?: string[];
+  }[];
   resultsCadence?: string;
   heroMedia?: { kind: "video"; src?: string };
   hideResults?: boolean;
@@ -275,16 +291,26 @@ export const caseStudies: CaseStudy[] = [
         title: "Wireframes",
         body: "With limited initial data, I focused on understanding users through research and early testing. The wireframing phase helped define a clear, goal-driven experience that enables users to complete key actions quickly and effortlessly.",
         media: "image",
+        image: lesubletWireframe,
       },
       {
         title: "Design language",
         body: "I developed a playful visual system based on \"hand\" illustrations to reflect the informal and human nature of subletting. These hands interact with UI elements by holding, pointing, and supporting them, creating a more engaging and memorable experience. The style extends across the product and marketing channels, reinforcing a consistent brand personality.",
         media: "carousel",
+        images: [lesubletDesignLanguage1, lesubletDesignLanguage2, lesubletDesignLanguage3],
       },
       {
         title: "Final design",
         body: "The final interface is clean, intuitive, and focused on helping users quickly find and list sublets with confidence. This clarity and usability contributed to doubling the platform's user base within five months.",
         media: "carousel",
+        images: [
+          lesubletFinalDesign1,
+          lesubletFinalDesign2,
+          lesubletFinalDesign3,
+          lesubletFinalDesign4,
+          lesubletFinalDesign5,
+          lesubletFinalDesign6,
+        ],
       },
     ],
     solution: {
