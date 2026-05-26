@@ -17,11 +17,17 @@ export type CaseStudy = {
   logo: string;
   description: string;
   problem: { headline: string; body: string; pains: string[] };
-  solution: { headline: string; body: string; steps: { title: string; body: string }[] };
+  solution: {
+    headline: string;
+    body: string;
+    steps: { title: string; body: string; media?: "video" | "image" }[];
+  };
   results: { headline: string; body: string; metrics: { label: string; value: string }[] };
   overview?: { about: string; project: string; goal: string };
   process?: { title: string; body: string; media: "carousel" | "image" }[];
   resultsCadence?: string;
+  heroMedia?: { kind: "video"; src?: string };
+  hideResults?: boolean;
 };
 
 export const caseStudies: CaseStudy[] = [
