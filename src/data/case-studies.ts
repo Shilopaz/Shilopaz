@@ -2,6 +2,7 @@ import glassesUsaLogo from "@/assets/logos/glasses-usa.svg";
 import maytronicsLogo from "@/assets/logos/maytronics.svg";
 import verlioLogo from "@/assets/logos/verlio.svg";
 import lesubletLogo from "@/assets/logos/lesublet.svg";
+import glassesUsaHero from "@/assets/case-studies/glassesusa-hero.png";
 
 export type CaseStudy = {
   id: string;
@@ -13,7 +14,7 @@ export type CaseStudy = {
   timeline: string;
   platform: string;
   impact: string;
-  cover: { gradient: string; emoji: string };
+  cover: { gradient: string; emoji: string; image?: string };
   logo: string;
   description: string;
   problem: { headline: string; body: string; pains: string[] };
@@ -45,7 +46,11 @@ export const caseStudies: CaseStudy[] = [
     timeline: "Q1 – Q3 2025",
     platform: "Web (Desktop & Mobile)",
     impact: "Homepage CVR +24%, AOV +11%, repeat purchases +18% within two quarters.",
-    cover: { gradient: "from-amber-400/30 via-rose-500/20 to-indigo-600/30", emoji: "🕶️" },
+    cover: {
+      gradient: "from-amber-400/30 via-rose-500/20 to-indigo-600/30",
+      emoji: "🕶️",
+      image: glassesUsaHero,
+    },
     logo: glassesUsaLogo,
     description:
       "Leading homepage and retention redesigns — data-driven A/B tests that lifted conversion and AOV quarter over quarter.",
