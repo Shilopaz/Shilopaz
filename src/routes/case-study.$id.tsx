@@ -91,12 +91,20 @@ function CaseStudyPage() {
 
           <Reveal delay={0.35} className="mt-6 flex-1 min-h-0 pb-8">
             <div className="h-full">
-              <MockupFrame
-                gradient={study.cover.gradient}
-                emoji={study.cover.emoji}
-                aspect="h-full"
-                label={`${study.client} · ${study.year}`}
-              />
+              {study.heroMedia?.kind === "video" ? (
+                <VideoPlaceholder
+                  aspect="h-full"
+                  src={study.heroMedia.src}
+                  label="Hero video — plays once"
+                />
+              ) : (
+                <MockupFrame
+                  gradient={study.cover.gradient}
+                  emoji={study.cover.emoji}
+                  aspect="h-full"
+                  label={`${study.client} · ${study.year}`}
+                />
+              )}
             </div>
           </Reveal>
         </div>
