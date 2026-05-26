@@ -62,7 +62,7 @@ function Index() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-6 md:mt-8 max-w-3xl text-2xl sm:text-3xl md:text-4xl tracking-[-0.02em] text-muted-foreground leading-snug">
-              I'm a product designer — here's some of my work.
+              Product designer — here's some of my work.
             </p>
           </Reveal>
         </div>
