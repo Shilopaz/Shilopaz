@@ -2,6 +2,7 @@ import glassesUsaLogo from "@/assets/logos/glasses-usa.svg";
 import maytronicsLogo from "@/assets/logos/maytronics.svg";
 import verlioLogo from "@/assets/logos/verlio.svg";
 import verlioHero from "@/assets/case-studies/verlio-hero.mov";
+import verlioThumb from "@/assets/case-studies/verlio-thumb.png";
 import verlioStep1 from "@/assets/case-studies/verlio-step-1.mov";
 import verlioStep2 from "@/assets/case-studies/verlio-step-2.mov";
 import lesubletLogo from "@/assets/logos/lesublet.svg";
@@ -81,6 +82,7 @@ export type CaseStudy = {
   gallery?: { count: number; images?: string[] };
   resultsExtra?: { headline: string; body: string };
   cta?: { label: string; href: string };
+  thumbnail?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -251,6 +253,7 @@ export const caseStudies: CaseStudy[] = [
     heroMedia: { kind: "video", src: verlioHero },
     hideResults: true,
     cta: { label: "Try Verlio", href: "https://verlio.app/app" },
+    thumbnail: verlioThumb,
     overview: {
       about:
         "Verlio is an AI Spanish-English teacher designed to make learning Spanish simple, accessible, and flexible. The teacher adapts to the user's level and focuses on topics the user actually wants to discuss.",
