@@ -81,6 +81,49 @@ function CaseStudyPage() {
         </div>
       </section>
 
+      {/* Overview */}
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <h2 className="text-5xl md:text-7xl font-bold uppercase tracking-tight mb-16 md:mb-24">
+              Overview
+            </h2>
+          </Reveal>
+
+          <div className="grid md:grid-cols-2 gap-12 md:gap-20">
+            <Reveal delay={0.1}>
+              <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tight mb-5">
+                About {study.client}
+              </h3>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                {study.overview?.about ?? study.subtitle}
+              </p>
+            </Reveal>
+            <Reveal delay={0.2}>
+              <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tight mb-5">
+                The project
+              </h3>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                {study.overview?.project ?? study.description}
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="border-t border-border my-20 md:my-28" />
+
+          <Reveal>
+            <div className="text-center max-w-3xl mx-auto">
+              <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tight mb-6">
+                Goal
+              </h3>
+              <p className="text-xl md:text-2xl font-medium leading-snug text-balance">
+                {study.overview?.goal ?? study.solution.headline}
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Metrics */}
       <section className="py-24 md:py-32">
         <div className="mx-auto max-w-6xl px-5">
