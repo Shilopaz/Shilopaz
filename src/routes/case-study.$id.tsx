@@ -40,10 +40,10 @@ function CaseStudyPage() {
     <div className="relative min-h-screen">
       <SiteHeader />
 
-      {/* Hero */}
-      <section className="relative pt-40 md:pt-48 pb-16 overflow-hidden">
+      {/* Hero — fits in fold */}
+      <section className="relative h-screen min-h-[640px] flex flex-col overflow-hidden">
         <div className="absolute inset-0 hero-glow pointer-events-none" />
-        <div className="relative mx-auto max-w-6xl px-5">
+        <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 md:pt-32 flex-1 flex flex-col">
           <Reveal>
             <Link
               to="/"
@@ -53,33 +53,32 @@ function CaseStudyPage() {
             </Link>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">
+            <div className="mt-6 text-xs uppercase tracking-[0.3em] text-muted-foreground">
               {study.client} · {study.year}
             </div>
           </Reveal>
           <Reveal delay={0.15}>
-            <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight leading-[1.02] text-balance max-w-5xl">
+            <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.02] text-balance max-w-5xl">
               {study.title}
             </h1>
           </Reveal>
           <Reveal delay={0.25}>
-            <p className="mt-6 max-w-2xl text-lg md:text-xl text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-base md:text-lg text-muted-foreground">
               {study.subtitle}
             </p>
           </Reveal>
-        </div>
-      </section>
 
-      {/* Hero mockup */}
-      <section className="mx-auto max-w-6xl px-5">
-        <Reveal>
-          <MockupFrame
-            gradient={study.cover.gradient}
-            emoji={study.cover.emoji}
-            aspect="aspect-[16/9]"
-            label={`${study.client} · ${study.year}`}
-          />
-        </Reveal>
+          <Reveal delay={0.35} className="mt-6 flex-1 min-h-0 pb-8">
+            <div className="h-full">
+              <MockupFrame
+                gradient={study.cover.gradient}
+                emoji={study.cover.emoji}
+                aspect="h-full"
+                label={`${study.client} · ${study.year}`}
+              />
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* Metrics */}
