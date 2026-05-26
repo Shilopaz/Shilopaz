@@ -19,7 +19,7 @@ export function SiteFooter() {
                 href="mailto:hello@shilopaz.com"
                 className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3 font-medium hover:opacity-90 transition-opacity"
               >
-                hello@shilopaz.com <span aria-hidden>↗</span>
+                hello@shilopaz.com<span aria-hidden>↗</span>
               </a>
               <a
                 href="https://www.linkedin.com/"
