@@ -20,6 +20,8 @@ export type CaseStudy = {
   solution: { headline: string; body: string; steps: { title: string; body: string }[] };
   results: { headline: string; body: string; metrics: { label: string; value: string }[] };
   overview?: { about: string; project: string; goal: string };
+  process?: { title: string; body: string; media: "carousel" | "image" }[];
+  resultsCadence?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -82,7 +84,8 @@ export const caseStudies: CaseStudy[] = [
     id: "maytronics",
     client: "Maytronics",
     title: "Designing a app for pool cleaning robots",
-    subtitle: "An app that connects to multiple pool cleaning robots, enabling seamless purchasing of spare parts and official accessories.",
+    subtitle:
+      "Maytronics is the world's leading robotic pool cleaner company. They design and manufacture advanced, automated technologies that handle pool maintenance, safety, and water care for millions of homes and commercial pools worldwide.",
     year: "2023",
     role: "Senior Product Designer",
     timeline: "18 months",
@@ -92,15 +95,44 @@ export const caseStudies: CaseStudy[] = [
     logo: maytronicsLogo,
     description:
       "Unified seven companion apps into one connected experience for robotic pool cleaners — shipped across 12 markets.",
+    overview: {
+      about:
+        "Maytronics is the world's leading robotic pool cleaner company. They design and manufacture advanced, automated technologies that handle pool maintenance, safety, and water care for millions of homes and commercial pools worldwide.",
+      project:
+        "I designed a new app from the ground up, using insights from the existing product, user interviews, and usability testing to guide key decisions and validate the experience.",
+      goal: "Create a single app to control all Maytronics products, expand the user base, and introduce direct in-app sales of accessories and add-ons.",
+    },
     problem: {
-      headline: "Seven apps. One frustrated customer.",
-      body: "Each product line shipped its own companion app — different IA, different connection flows, different visual language. Owners with two cleaners had to install two apps and re-learn both.",
+      headline: "Multiple product lines",
+      body: "A wide range of products and variations needed to be unified into a single, consistent app experience with a cohesive look and feel.",
       pains: [
-        "Bluetooth pairing failure rate above 30% on first attempt.",
-        "Inconsistent terminology between hardware lines confused support.",
-        "No path to add features without forking another codebase.",
+        "Over 150 different cleaners, each with unique configurations.",
+        "The previous app had low usability and limited adoption.",
+        "Maytronics had no direct-to-consumer sales channel.",
       ],
     },
+    process: [
+      {
+        title: "Wireframe",
+        body: "Defining the screens that fit user needs and business goals, in close collaboration with the development team. Making sketches and presenting them to the teams until the best direction emerges.",
+        media: "carousel",
+      },
+      {
+        title: "Design language",
+        body: "We decided to go with an illustration language that feels updated and technological.",
+        media: "carousel",
+      },
+      {
+        title: "Design system",
+        body: "Deciding all the styles of the app — variables for colors, spacing, radii and font sizes. Designing components to keep the app consistent and easy for every designer to work on.",
+        media: "image",
+      },
+      {
+        title: "Final design",
+        body: "Establishing a cohesive user experience across all Maytronics products to streamline interaction and align with strategic business objectives.",
+        media: "carousel",
+      },
+    ],
     solution: {
       headline: "One control surface, every device.",
       body: "I led the design of a unified architecture, a hardware-agnostic onboarding flow, and a token-based design system shared across mobile and embedded screens.",
@@ -112,13 +144,14 @@ export const caseStudies: CaseStudy[] = [
     },
     results: {
       headline: "A platform, not an app.",
-      body: "The unified app shipped to 12 markets and became the default companion for every new SKU. The design system cut new-screen delivery time in half.",
+      body: "The unified app shipped across Maytronics product lines, became the default companion for every new SKU, and opened a direct sales channel for accessories and add-ons.",
       metrics: [
-        { label: "Rating", value: "4.6★" },
-        { label: "Tickets", value: "-41%" },
-        { label: "Devices", value: "220K" },
+        { label: "Use per week", value: "75 min" },
+        { label: "Downloads", value: "460K" },
+        { label: "Revenue", value: "over 1M" },
       ],
     },
+    resultsCadence: "Results per year",
   },
   {
     id: "verlio",
