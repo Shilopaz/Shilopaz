@@ -83,7 +83,7 @@ function Index() {
 
           <div className="grid md:grid-cols-2 gap-6 md:gap-10">
             {caseStudies.map((c, i) => (
-              <Reveal key={c.id} delay={i * 0.08}>
+              <Reveal key={c.id} delay={i * 0.08} className="h-full">
                 <Link
                   to="/case-study/$id"
                   params={{ id: c.id }}
