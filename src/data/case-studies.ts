@@ -12,6 +12,12 @@ import maytronicsDesignLanguage3 from "@/assets/case-studies/maytronics-design-l
 import maytronicsDesignLanguage4 from "@/assets/case-studies/maytronics-design-language-4.png";
 import maytronicsDesignSystem from "@/assets/case-studies/maytronics-design-system.png";
 import maytronicsHero from "@/assets/case-studies/maytronics-hero.png";
+import maytronicsFinal1 from "@/assets/case-studies/maytronics-final-1.png";
+import maytronicsFinal2 from "@/assets/case-studies/maytronics-final-2.png";
+import maytronicsFinal3 from "@/assets/case-studies/maytronics-final-3.png";
+import maytronicsFinal4 from "@/assets/case-studies/maytronics-final-4.png";
+import maytronicsFinal5 from "@/assets/case-studies/maytronics-final-5.png";
+import maytronicsFinal6 from "@/assets/case-studies/maytronics-final-6.png";
 import lesubletHero from "@/assets/case-studies/lesublet-hero.png";
 import lesubletMarketingHero from "@/assets/case-studies/lesublet-marketing-hero.png";
 import lesubletMarketing1 from "@/assets/case-studies/lesublet-marketing-1.png";
@@ -194,6 +200,14 @@ export const caseStudies: CaseStudy[] = [
         title: "Final design",
         body: "Establishing a cohesive user experience across all Maytronics products to streamline interaction and align with strategic business objectives.",
         media: "carousel",
+        images: [
+          maytronicsFinal1,
+          maytronicsFinal2,
+          maytronicsFinal3,
+          maytronicsFinal4,
+          maytronicsFinal5,
+          maytronicsFinal6,
+        ],
       },
     ],
     solution: {
