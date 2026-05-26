@@ -39,11 +39,12 @@ function CaseStudyPage() {
   const next = getNextCaseStudy(study.id);
 
   const hasProcess = !!study.process?.length;
+  const isGallery = study.layout === "gallery";
   // Section numbering: Problem is always 01. Process (if present) is 02.
   // Solution becomes 03 when process exists, else 02. Results follows.
   const solutionIndex = hasProcess ? 3 : 2;
   const resultsIndex = hasProcess ? 4 : 3;
-  const showSolution = !hasProcess; // Maytronics replaces Solution with Process
+  const showSolution = !hasProcess && !isGallery; // Maytronics replaces Solution with Process
 
   // Parse a metric string like "75 min", "460K", "over 1M", "$1.2M", "+30%"
   // into prefix / number / suffix so we can animate the numeric part.
@@ -153,7 +154,23 @@ function CaseStudyPage() {
         </div>
       </section>
 
+      {/* Gallery (1:1 grid) */}
+      {isGallery && study.gallery && (
+        <section className="py-24 md:py-28 border-t border-border/60">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+              {Array.from({ length: study.gallery.count }).map((_, i) => (
+                <Reveal key={i} delay={i * 0.05}>
+                  <ImagePlaceholder width={1000} height={1000} ratio="1:1" />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Problem */}
+      {!isGallery && (
       <section className="py-24 md:py-28 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
@@ -182,9 +199,10 @@ function CaseStudyPage() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* Solution */}
-      {hasProcess && (
+      {hasProcess && !isGallery && (
       <section className="py-24 md:py-28 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
@@ -287,7 +305,7 @@ function CaseStudyPage() {
       )}
 
       {/* Results */}
-      {!study.hideResults && (
+      {!study.hideResults && !isGallery && (
       <section className="py-24 md:py-32 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>

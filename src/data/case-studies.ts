@@ -28,6 +28,8 @@ export type CaseStudy = {
   resultsCadence?: string;
   heroMedia?: { kind: "video"; src?: string };
   hideResults?: boolean;
+  layout?: "gallery";
+  gallery?: { count: number };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -298,6 +300,15 @@ export const caseStudies: CaseStudy[] = [
     logo: lesubletLogo,
     description:
       "Modular brand and content system that 5×'d organic reach and dropped campaign turnaround from 3 days to 4 hours.",
+    layout: "gallery",
+    gallery: { count: 6 },
+    overview: {
+      about:
+        "Creating a unified design language for use across the web app, marketing campaigns, and social media platforms.",
+      project:
+        "Developing a unified design language for marketing campaigns and the company's Instagram presence, ensuring a consistent visual identity across all platforms. The goal was to establish a recognizable and cohesive brand feel that translates seamlessly between product, marketing, and social content.",
+      goal: "Build a consistent design language that feels youthful, modern, and engaging across all brand touchpoints.",
+    },
     problem: {
       headline: "Beautiful one-offs, no system.",
       body: "Marketing was shipping high-effort assets every week with no compounding equity — each campaign looked like a different brand.",
