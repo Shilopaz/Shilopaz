@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as CaseStudyIdRouteImport } from './routes/case-study.$id'
 
 const WorkRoute = WorkRouteImport.update({
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkSlugRoute = WorkSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => WorkRoute,
+} as any)
 const CaseStudyIdRoute = CaseStudyIdRouteImport.update({
   id: '/case-study/$id',
   path: '/case-study/$id',
@@ -31,31 +37,34 @@ const CaseStudyIdRoute = CaseStudyIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/work': typeof WorkRoute
+  '/work': typeof WorkRouteWithChildren
   '/case-study/$id': typeof CaseStudyIdRoute
+  '/work/$slug': typeof WorkSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/work': typeof WorkRoute
+  '/work': typeof WorkRouteWithChildren
   '/case-study/$id': typeof CaseStudyIdRoute
+  '/work/$slug': typeof WorkSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/work': typeof WorkRoute
+  '/work': typeof WorkRouteWithChildren
   '/case-study/$id': typeof CaseStudyIdRoute
+  '/work/$slug': typeof WorkSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work' | '/case-study/$id'
+  fullPaths: '/' | '/work' | '/case-study/$id' | '/work/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work' | '/case-study/$id'
-  id: '__root__' | '/' | '/work' | '/case-study/$id'
+  to: '/' | '/work' | '/case-study/$id' | '/work/$slug'
+  id: '__root__' | '/' | '/work' | '/case-study/$id' | '/work/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  WorkRoute: typeof WorkRoute
+  WorkRoute: typeof WorkRouteWithChildren
   CaseStudyIdRoute: typeof CaseStudyIdRoute
 }
 
@@ -75,6 +84,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/$slug': {
+      id: '/work/$slug'
+      path: '/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof WorkSlugRouteImport
+      parentRoute: typeof WorkRoute
+    }
     '/case-study/$id': {
       id: '/case-study/$id'
       path: '/case-study/$id'
@@ -85,9 +101,19 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface WorkRouteChildren {
+  WorkSlugRoute: typeof WorkSlugRoute
+}
+
+const WorkRouteChildren: WorkRouteChildren = {
+  WorkSlugRoute: WorkSlugRoute,
+}
+
+const WorkRouteWithChildren = WorkRoute._addFileChildren(WorkRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  WorkRoute: WorkRoute,
+  WorkRoute: WorkRouteWithChildren,
   CaseStudyIdRoute: CaseStudyIdRoute,
 }
 export const routeTree = rootRouteImport
