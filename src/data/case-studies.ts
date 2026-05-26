@@ -3,6 +3,8 @@ import maytronicsLogo from "@/assets/logos/maytronics.svg";
 import verlioLogo from "@/assets/logos/verlio.svg";
 import lesubletLogo from "@/assets/logos/lesublet.svg";
 import glassesUsaHero from "@/assets/case-studies/glassesusa-hero.png";
+import glassesUsaStep1 from "@/assets/case-studies/glassesusa-step-1.png";
+import glassesUsaStep2 from "@/assets/case-studies/glassesusa-step-2.png";
 import maytronicsHero from "@/assets/case-studies/maytronics-hero.png";
 import lesubletHero from "@/assets/case-studies/lesublet-hero.png";
 import lesubletMarketingHero from "@/assets/case-studies/lesublet-marketing-hero.png";
@@ -46,7 +48,7 @@ export type CaseStudy = {
   solution: {
     headline: string;
     body: string;
-    steps: { title: string; body: string; media?: "video" | "image" }[];
+    steps: { title: string; body: string; media?: "video" | "image"; image?: string }[];
   };
   results: { headline: string; body: string; metrics: { label: string; value: string }[] };
   overview?: { about: string; project: string; goal: string };
@@ -108,10 +110,12 @@ export const caseStudies: CaseStudy[] = [
         {
           title: "Direct users to the right flow",
           body: "Users can choose whether to keep their existing lenses and prescription or start a new lens selection flow.",
+          image: glassesUsaStep1,
         },
         {
           title: "Dedicated checkout",
           body: "Bypass the lens funnel and cart flow entirely, bringing users directly to a pre-filled checkout with their saved details and prescription information.",
+          image: glassesUsaStep2,
         },
       ],
     },
