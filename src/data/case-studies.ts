@@ -27,7 +27,7 @@ export const caseStudies: CaseStudy[] = [
     id: "glassesusa",
     client: "GlassesUSA",
     title: "1-Click Checkout for Returning Users",
-    subtitle: "A streamlined feature that lets returning customers instantly buy new frames using their saved lens history, bypassing the lens selection flow, cart, and the regular checkout process.",
+    subtitle: "Streamlined feature that lets returning customers instantly buy new frames using their saved details, bypassing the lens selection flow, cart, and the checkout.",
     year: "2025",
     role: "Lead Product Designer",
     timeline: "Q1 – Q3 2025",
@@ -73,8 +73,8 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "maytronics",
     client: "Maytronics",
-    title: "Designing a new app for pool cleaning robots",
-    subtitle: "An app that connects and controls multiple pool cleaning robots, enhancing the brand experience while enabling seamless purchasing of spare parts and official accessories through an integrated commerce layer.",
+    title: "Designing a app for pool cleaning robots",
+    subtitle: "An app that connects to multiple pool cleaning robots, enabling seamless purchasing of spare parts and official accessories.",
     year: "2023",
     role: "Senior Product Designer",
     timeline: "18 months",
@@ -120,7 +120,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "verlio",
     client: "Verlio",
-    title: "AI Agent-Powered Spanish Learning Web App",
+    title: "AI Spanish Teacher",
     subtitle: "Web application powered by intelligent agents that deliver a natural, deeply personalized conversational experience tailored to each student's fluency.",
     year: "2024",
     role: "Product Designer",

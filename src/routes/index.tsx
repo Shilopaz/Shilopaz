@@ -104,7 +104,7 @@ function Index() {
                       />
                     </div>
                     <div className="relative px-8 pb-8 pt-2">
-                      <h3 className="text-lg md:text-xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors">
+                      <h3 className="text-lg md:text-xl font-medium leading-snug text-balance group-hover:text-accent-gradient transition-colors line-clamp-1">
                         {c.title}
                       </h3>
                       <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed line-clamp-3">
