@@ -287,6 +287,7 @@ function CaseStudyPage() {
       )}
 
       {/* Results */}
+      {!study.hideResults && (
       <section className="py-24 md:py-32 border-t border-border/60">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
@@ -338,6 +339,7 @@ function CaseStudyPage() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* Next */}
       <section className="py-24 md:py-32 border-t border-border/60">
