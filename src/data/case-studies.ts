@@ -108,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
     timeline: "18 months",
     platform: "iOS, Android",
     impact: "App-store rating 2.9 → 4.6, support tickets down 41%, 220K connected devices in year one.",
-    cover: { gradient: "from-cyan-400/30 via-blue-500/20 to-indigo-700/30", emoji: "🌊" },
+    cover: { gradient: "from-cyan-400/30 via-blue-500/20 to-indigo-700/30", emoji: "🌊", image: maytronicsHero },
     logo: maytronicsLogo,
     description:
       "Unified seven companion apps into one connected experience for robotic pool cleaners — shipped across 12 markets.",
@@ -238,7 +238,7 @@ export const caseStudies: CaseStudy[] = [
     timeline: "14 months",
     platform: "Web, iOS, Android",
     impact: "MAU +112%, host activation +63%, time-to-first-booking cut from 9 to 3 days.",
-    cover: { gradient: "from-emerald-400/30 via-teal-500/20 to-sky-600/30", emoji: "🏠" },
+    cover: { gradient: "from-emerald-400/30 via-teal-500/20 to-sky-600/30", emoji: "🏠", image: lesubletHero },
     logo: lesubletLogo,
     description:
       "End-to-end product design for a peer-to-peer sublet marketplace — doubled MAU and cut time-to-first-booking from 9 to 3 days.",
@@ -305,7 +305,7 @@ export const caseStudies: CaseStudy[] = [
     timeline: "6 months",
     platform: "Web, Instagram, Email",
     impact: "Organic reach 5×, email CTR +38%, brand recall doubled in user surveys.",
-    cover: { gradient: "from-fuchsia-500/30 via-orange-400/20 to-amber-300/30", emoji: "✨" },
+    cover: { gradient: "from-fuchsia-500/30 via-orange-400/20 to-amber-300/30", emoji: "✨", image: lesubletMarketingHero },
     logo: lesubletLogo,
     description:
       "Modular brand and content system that 5×'d organic reach and dropped campaign turnaround from 3 days to 4 hours.",
