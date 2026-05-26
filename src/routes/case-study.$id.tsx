@@ -39,11 +39,12 @@ function CaseStudyPage() {
   const next = getNextCaseStudy(study.id);
 
   const hasProcess = !!study.process?.length;
+  const isGallery = study.layout === "gallery";
   // Section numbering: Problem is always 01. Process (if present) is 02.
   // Solution becomes 03 when process exists, else 02. Results follows.
   const solutionIndex = hasProcess ? 3 : 2;
   const resultsIndex = hasProcess ? 4 : 3;
-  const showSolution = !hasProcess; // Maytronics replaces Solution with Process
+  const showSolution = !hasProcess && !isGallery; // Maytronics replaces Solution with Process
 
   // Parse a metric string like "75 min", "460K", "over 1M", "$1.2M", "+30%"
   // into prefix / number / suffix so we can animate the numeric part.
