@@ -279,7 +279,7 @@ export const caseStudies: CaseStudy[] = [
       metrics: [
         { label: "Users", value: "150K+" },
         { label: "Listings", value: "10K+" },
-        { label: "Revenue (annual)", value: "$15K" },
+        { label: "Revenue (annual)", value: "₪15K" },
       ],
     },
     resultsCadence: "Results per year",
