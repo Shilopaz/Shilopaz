@@ -52,80 +52,47 @@ function Index() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative pt-40 pb-24 md:pt-56 md:pb-32 overflow-hidden">
+      <section className="relative pt-32 pb-12 md:pt-40 md:pb-16 overflow-hidden">
         <div className="absolute inset-0 hero-glow pointer-events-none" />
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-8">
-              Product Designer · Tel Aviv
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h1 className="text-5xl sm:text-6xl md:text-8xl font-semibold tracking-tight leading-[0.95] text-balance max-w-5xl">
-              Designing products people <span className="text-accent-gradient">use every day</span>
-              <span className="text-muted-foreground">.</span>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight leading-[0.95] text-balance max-w-4xl">
+              Hi, I'm Shilo — a product designer. Here's some of my work.
             </h1>
           </Reveal>
-          <Reveal delay={0.25}>
-            <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground">
-              Conversion-focused product designer. I ship experiences that move the metric —
-              from homepage CVR to retention curves to ARR. Currently designing at{" "}
+          <Reveal delay={0.15}>
+            <p className="mt-6 max-w-xl text-base md:text-lg text-muted-foreground">
+              I care about making things people actually use. Currently at{" "}
               <span className="text-foreground">GlassesUSA</span>.
             </p>
           </Reveal>
-          <Reveal delay={0.4}>
-            <div className="mt-10 flex flex-wrap gap-3">
+          <Reveal delay={0.3}>
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3 font-medium hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 font-medium hover:opacity-90 transition-opacity"
               >
-                Selected work <span aria-hidden>↓</span>
+                See work <span aria-hidden>↓</span>
               </a>
               <a
                 href="#about"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-medium hover:bg-secondary transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-medium hover:bg-secondary transition-colors"
               >
                 About me
               </a>
             </div>
           </Reveal>
-
-          {/* Hero stat strip */}
-          <Reveal delay={0.55}>
-            <div className="mt-20 md:mt-28 grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 border-t border-border/60 pt-10">
-              {[
-                { v: 24, s: "%", p: "+", l: "Conversion lift" },
-                { v: 120, p: "$", s: "K", l: "Incremental MRR" },
-                { v: 4.6, s: "★", l: "App-store rating" },
-                { v: 112, s: "%", p: "+", l: "User growth" },
-              ].map((m, i) => (
-                <div key={i}>
-                  <div className="text-3xl md:text-4xl font-semibold tracking-tight">
-                    <AnimatedNumber value={m.v} prefix={m.p} suffix={m.s} />
-                  </div>
-                  <div className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">
-                    {m.l}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* Work */}
-      <section id="work" className="py-24 md:py-32">
+      {/* Work — starts in first fold */}
+      <section id="work" className="pb-24 md:pb-32">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
-            <div className="flex items-end justify-between gap-6 mb-14">
-              <div>
-                <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4">
-                  Selected case studies
-                </div>
-                <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-balance max-w-3xl">
-                  Outcomes, not screenshots.
-                </h2>
-              </div>
+            <div className="flex items-end justify-between gap-6 mb-10">
+              <h2 className="text-2xl md:text-3xl font-medium tracking-tight text-balance">
+                Selected case studies
+              </h2>
               <div className="hidden md:block text-sm text-muted-foreground">
                 {caseStudies.length} projects
               </div>
