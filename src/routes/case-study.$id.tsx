@@ -112,7 +112,6 @@ function CaseStudyPage() {
                 <VideoPlaceholder
                   aspect="h-full"
                   src={study.heroMedia.src}
-                  label="Hero video — plays once"
                 />
               ) : (
                 <MockupFrame
@@ -120,7 +119,6 @@ function CaseStudyPage() {
                   emoji={study.cover.emoji}
                   image={study.cover.image}
                   aspect="h-full"
-                  label={`${study.client} · ${study.year}`}
                 />
               )}
             </div>
