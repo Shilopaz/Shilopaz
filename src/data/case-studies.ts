@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
       headline: "Buying prescription glasses is complicated.",
       body: "After finding a new frame, returning users still had to repeat the full prescription and lens-selection flow from scratch. While reordering the exact same frame was supported, purchasing a new frame offered no personalized continuation of their previous experience.",
       pains: [
-        "Returning users showed 14% lower AUV.",
+        "Returning users showed 14% lower AOV.",
         "Users had to repeat a 5-step lens and prescription funnel.",
         "Returning customers experienced the same flow as first-time users.",
       ],
@@ -141,8 +141,8 @@ export const caseStudies: CaseStudy[] = [
       headline: "Simple design that drives better results",
       body: "These features help users make decisions faster, reduce cart abandonment, and increase average order value by allowing them to retain previously selected coatings and add-ons from past purchases.",
       metrics: [
-        { label: "Conversion Rate", value: "+5.6%" },
-        { label: "AUV", value: "+15.3%" },
+        { label: "CR", value: "+5.6%" },
+        { label: "AOV", value: "+15.3%" },
         { label: "Revenue", value: "+$215K" },
       ],
     },
